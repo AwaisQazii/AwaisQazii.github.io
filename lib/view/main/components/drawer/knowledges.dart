@@ -19,7 +19,17 @@ class Knowledges extends StatelessWidget {
           ),
         ),
         KnowledgeText(knowledge: 'Flutter, Dart'),
-        KnowledgeText(knowledge: 'Git, Github'),
+        KnowledgeText(knowledge: 'Git, GitHub, CI/CD'),
+        KnowledgeText(knowledge: 'REST APIs & Third-Party Integrations'),
+        KnowledgeText(knowledge: 'FinTech, Banking & Loyalty Apps'),
+        KnowledgeText(knowledge: 'IoT, Offline Sync & OCR Solutions'),
+        KnowledgeText(knowledge: 'Play Store & App Store Publishing'),
+        KnowledgeText(knowledge: 'Solution Architecture & Code Review'),
+        KnowledgeText(knowledge: 'Agile, Scrum & Sprint Planning'),
+        KnowledgeText(knowledge: 'Project & Product Management'),
+        KnowledgeText(knowledge: 'Team Leadership & Mentoring'),
+        KnowledgeText(knowledge: 'Client & Stakeholder Management'),
+        KnowledgeText(knowledge: 'Requirement Analysis & Business Strategy'),
       ],
     );
   }

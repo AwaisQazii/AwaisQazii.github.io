@@ -7,16 +7,16 @@ void main() {
 }
 
 class MyApp extends StatefulWidget {
-  MyApp({super.key});
+  const MyApp({super.key});
 
   @override
-  State<MyApp> createState() => _MyAppState();
+  State<MyApp> createState() => MyAppState();
 
-  static _MyAppState of(BuildContext context) =>
-      context.findAncestorStateOfType<_MyAppState>()!;
+  static MyAppState of(BuildContext context) =>
+      context.findAncestorStateOfType<MyAppState>()!;
 }
 
-class _MyAppState extends State<MyApp> {
+class MyAppState extends State<MyApp> {
   final ValueNotifier<ThemeMode> notifier = ValueNotifier(ThemeMode.dark);
 
   @override
@@ -25,10 +25,13 @@ class _MyAppState extends State<MyApp> {
       valueListenable: notifier,
       builder: (context, value, child) {
         return MaterialApp(
+          title: 'Owais Ahmed',
           debugShowCheckedModeBanner: false,
           darkTheme: darkTheme(context),
           themeMode: value,
-          theme: value == ThemeMode.dark ? darkTheme(context) : lightTheme(context),
+          theme: value == ThemeMode.dark
+              ? darkTheme(context)
+              : lightTheme(context),
           home: const SplashView(),
         );
       },

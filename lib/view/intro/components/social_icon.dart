@@ -18,7 +18,10 @@ class SocialMediaIcon extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: defaultPadding * 0.4),
         child: SvgPicture.asset(
           icon,
-          color: Theme.of(context).textTheme.bodyMedium?.color,
+          colorFilter: ColorFilter.mode(
+            Theme.of(context).textTheme.bodyMedium!.color!,
+            BlendMode.srcIn,
+          ),
           height: 15,
           width: 15,
         ),

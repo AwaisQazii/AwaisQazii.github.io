@@ -43,7 +43,7 @@ class DownloadButton extends StatelessWidget {
             const SizedBox(
               width: defaultPadding / 3,
             ),
-            const Icon(
+            const FaIcon(
               FontAwesomeIcons.download,
               color: Colors.white70,
               size: 15,

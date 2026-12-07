@@ -10,12 +10,13 @@ class KnowledgeText extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: defaultPadding / 2),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SvgPicture.asset('assets/icons/check.svg'),
           const SizedBox(
             width: defaultPadding / 2,
           ),
-          Text(knowledge),
+          Expanded(child: Text(knowledge)),
         ],
       ),
     );

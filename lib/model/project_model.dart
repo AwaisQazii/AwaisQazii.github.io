@@ -9,6 +9,24 @@ class Project {
 
 List<Project> projectList = [
   Project(
+    'NRSP EasyCash',
+    'NRSP Super App brings your NRSP Microfinance Bank account to your phone. Open an account in minutes, check balances, move money, pay bills and manage your card — securely, any time.',
+    'assets/icons/flutter.png',
+    'https://play.google.com/store/apps/details?id=pk.com.nrspbank.superapp',
+  ),
+  Project(
+    'Toyota Rewards',
+    'Your Toyota deserves the best- and so do you. Toyota Rewards is built to enhance your ownership experience by rewarding every genuine choice you make. Earn points on genuine parts and enjoy more value, every step of the way.',
+    'assets/icons/flutter.png',
+    'https://play.google.com/store/apps/details?id=com.toyota.loyalty',
+  ),
+  Project(
+    'KE Consumption',
+    'An internal employee app built for K-Electric (KE) employees to track and manage consumption details. For More: click on Read More',
+    'assets/icons/flutter.png',
+    'https://www.linkedin.com/in/awais-qazi-76469723a/',
+  ),
+  Project(
     'MensaPay',
     'MensaPay Digital Wallet App for Mensa issued Prepaid Cardholders. This version provides basic functions like enrollment, inquiry, transactions list, PIN reset/change, and a variety of self-service problems reporting. Next release will contain more payment related features.',
     'assets/images/mensaPay.png',

@@ -26,7 +26,7 @@ class About extends StatelessWidget {
               height: defaultPadding / 4,
             ),
             Text(
-              'Flutter Developer',
+              'Senior Flutter Developer',
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontWeight: FontWeight.w200,

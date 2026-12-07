@@ -9,14 +9,18 @@ class CombineSubtitleText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
+    return Wrap(
+      alignment: WrapAlignment.start,
       children: [
         const Responsive(
-          desktop: AnimatedSubtitleText(start: 30, end: 40, text: 'Flutter '),
-          largeMobile: AnimatedSubtitleText(start: 30, end: 25, text: 'Flutter '),
-          mobile: AnimatedSubtitleText(start: 25, end: 20, text: 'Flutter '),
-          tablet: AnimatedSubtitleText(start: 40, end: 30, text: 'Flutter '),
+          desktop:
+              AnimatedSubtitleText(start: 30, end: 40, text: 'Senior Flutter '),
+          largeMobile:
+              AnimatedSubtitleText(start: 30, end: 25, text: 'Senior Flutter '),
+          mobile:
+              AnimatedSubtitleText(start: 25, end: 20, text: 'Senior Flutter '),
+          tablet:
+              AnimatedSubtitleText(start: 40, end: 30, text: 'Senior Flutter '),
         ),
         (kIsWeb && Responsive.isLargeMobile(context)
             ? const Responsive(

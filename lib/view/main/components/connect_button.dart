@@ -12,7 +12,7 @@ class ConnectButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: defaultPadding),
       child: InkWell(
         onTap: () {
-          launchUrl(Uri.parse('https://wa.me/03440215486'));
+          launchUrl(Uri.parse('https://wa.me/03180215289'));
         },
         borderRadius: BorderRadius.circular(defaultPadding + 10),
         child: Container(
@@ -38,7 +38,7 @@ class ConnectButton extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const Icon(
+                const FaIcon(
                   FontAwesomeIcons.whatsapp,
                   color: Colors.greenAccent,
                   size: 15,
