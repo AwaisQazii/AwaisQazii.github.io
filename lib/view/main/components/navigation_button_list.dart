@@ -23,11 +23,16 @@ class NavigationButtonList extends StatelessWidget {
                         curve: Curves.easeIn);
                   },
                   text: 'Home'),
-              // if (!Responsive.isLargeMobile(context))
-              //   NavigationTextButton(onTap: () {}, text: 'About us'),
               NavigationTextButton(
                   onTap: () {
                     controller.animateToPage(1,
+                        duration: const Duration(milliseconds: 500),
+                        curve: Curves.easeIn);
+                  },
+                  text: 'About'),
+              NavigationTextButton(
+                  onTap: () {
+                    controller.animateToPage(2,
                         duration: const Duration(milliseconds: 500),
                         curve: Curves.easeIn);
                   },
