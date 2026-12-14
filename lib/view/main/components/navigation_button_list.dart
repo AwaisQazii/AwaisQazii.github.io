@@ -14,32 +14,23 @@ class NavigationButtonList extends StatelessWidget {
       builder: (context, value, child) {
         return Transform.scale(
           scale: value,
-          child: Row(
-            children: [
-              NavigationTextButton(
-                  onTap: () {
-                    controller.animateToPage(0,
-                        duration: const Duration(milliseconds: 500),
-                        curve: Curves.easeIn);
-                  },
-                  text: 'Home'),
-              NavigationTextButton(
-                  onTap: () {
-                    controller.animateToPage(1,
-                        duration: const Duration(milliseconds: 500),
-                        curve: Curves.easeIn);
-                  },
-                  text: 'About'),
-              NavigationTextButton(
-                  onTap: () {
-                    controller.animateToPage(2,
-                        duration: const Duration(milliseconds: 500),
-                        curve: Curves.easeIn);
-                  },
-                  text: 'Projects'),
-              // NavigationTextButton(onTap: () {controller.animateToPage(2, duration: const Duration(milliseconds: 500), curve: Curves.easeIn);}, text: 'Certifications'),
-              // NavigationTextButton(onTap: () {}, text: 'Achievements'),
-            ],
+          child: ValueListenableBuilder<PortfolioSection>(
+            valueListenable: activeSectionNotifier,
+            builder: (context, activeSection, _) {
+              return SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: PortfolioSection.values.map((section) {
+                    return NavigationTextButton(
+                      text: section.label,
+                      isActive: activeSection == section,
+                      onTap: () => scrollToSection(section),
+                    );
+                  }).toList(),
+                ),
+              );
+            },
           ),
         );
       },

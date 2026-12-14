@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_portfolio/main.dart';
+import 'package:flutter_portfolio/view/about/components/impact_stats_bar.dart';
+import 'package:flutter_portfolio/view/projects/components/title_text.dart';
 
 import '../../res/constants.dart';
 import '../../view model/responsive.dart';
@@ -64,39 +66,41 @@ class AboutView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final crossAxisCount = Responsive.isLargeMobile(context)
+    final isMobile = Responsive.isLargeMobile(context);
+    final crossAxisCount = isMobile
         ? 1
         : Responsive.isTablet(context)
             ? 2
             : 3;
     final textColor = Theme.of(context).textTheme.bodyMedium?.color;
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(
-          horizontal: defaultPadding * 2, vertical: defaultPadding),
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? defaultPadding : defaultPadding * 2,
+        vertical: defaultPadding * 1.5,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ShaderMask(
-            shaderCallback: (bounds) => const LinearGradient(
-                    colors: [Colors.pink, Colors.blue])
-                .createShader(bounds),
-            child: Text(
-              'About Me',
-              style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                  color: Colors.white, fontWeight: FontWeight.w900),
+          const ImpactStatsBar(),
+          const SizedBox(height: defaultPadding * 2.5),
+          const TitleText(prefix: 'About', title: 'Me'),
+          const SizedBox(height: defaultPadding),
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 880),
+              child: Text(
+                'I\'m Owais Ahmed, a Senior Flutter Developer who turns ideas into '
+                'polished, high-performing mobile and web products. I combine deep '
+                'technical skill with business and management experience — so you get '
+                'not just clean code, but a partner who understands your users, your '
+                'deadlines and your bottom line.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: textColor, height: 1.7, fontSize: 15),
+              ),
             ),
           ),
-          const SizedBox(height: defaultPadding),
-          Text(
-            'I\'m Owais Ahmed, a Senior Flutter Developer who turns ideas into '
-            'polished, high-performing mobile and web products. I combine deep '
-            'technical skill with business and management experience — so you get '
-            'not just clean code, but a partner who understands your users, your '
-            'deadlines and your bottom line.',
-            style: TextStyle(color: textColor, height: 1.7, fontSize: 15),
-          ),
-          const SizedBox(height: defaultPadding * 1.5),
+          const SizedBox(height: defaultPadding * 2),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -105,7 +109,7 @@ class AboutView extends StatelessWidget {
               crossAxisCount: crossAxisCount,
               mainAxisSpacing: defaultPadding,
               crossAxisSpacing: defaultPadding,
-              mainAxisExtent: 200,
+              mainAxisExtent: isMobile ? 215 : 205,
             ),
             itemBuilder: (context, index) =>
                 _AboutCard(item: _aboutItems[index]),
@@ -168,10 +172,11 @@ class _AboutCardState extends State<_AboutCard> {
               Row(
                 children: [
                   ShaderMask(
-                    shaderCallback: (b) => const LinearGradient(
-                            colors: [Colors.pink, Colors.blue])
-                        .createShader(b),
-                    child: Icon(widget.item.icon, color: Colors.white, size: 28),
+                    shaderCallback: (b) =>
+                        const LinearGradient(colors: [Colors.pink, Colors.blue])
+                            .createShader(b),
+                    child:
+                        Icon(widget.item.icon, color: Colors.white, size: 28),
                   ),
                   const SizedBox(width: defaultPadding / 2),
                   Expanded(

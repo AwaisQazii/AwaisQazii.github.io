@@ -37,7 +37,8 @@ class _TopNavigationBarState extends State<TopNavigationBar> {
           const Spacer(
             flex: 2,
           ),
-          if (!Responsive.isLargeMobile(context)) const NavigationButtonList(),
+          if (!Responsive.isLargeMobile(context))
+            const Flexible(flex: 6, child: NavigationButtonList()),
           const Spacer(
             flex: 2,
           ),

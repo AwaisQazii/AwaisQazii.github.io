@@ -24,7 +24,7 @@ List<Project> projectList = [
     'KE Consumption',
     'An internal employee app built for K-Electric (KE) employees to track and manage consumption details. For More: click on Read More',
     'assets/icons/flutter.png',
-    'https://www.linkedin.com/in/awais-qazi-76469723a/',
+    'https://www.linkedin.com/in/awais-qazii',
   ),
   Project(
     'MensaPay',
@@ -41,7 +41,7 @@ List<Project> projectList = [
     'Unilever Smart Helmet Activo',
     'An IoT App to ensure the safety of riders by tracking their location, speed, Helmet Wear status , Helmet Battery percentage from provided Unilever Smart Helmet and also the app the save offline data if internet connectivity is not available, auto syncs when internet available.  For More: click on Read More',
     'assets/images/helmet.png',
-    'https://www.linkedin.com/in/awais-qazi-76469723a/',
+    'https://www.linkedin.com/in/awais-qazii',
   ),
   Project(
     'Pokemon App',
@@ -58,13 +58,13 @@ List<Project> projectList = [
       'OCR APP',
       'An OCR app which is designed to read the receipt and calculate time duration of defined time slop. For More: click on Read More',
       'assets/icons/flutter.png',
-      'https://www.linkedin.com/in/awais-qazi-76469723a/'),
+      'https://www.linkedin.com/in/awais-qazii'),
 
   Project(
       'Express Link',
       'An HealthCare and E-Commerce app made to manage the Pharmaceutical Business. For More: click on Read More ',
       'assets/icons/flutter.png',
-      'https://www.linkedin.com/in/awais-qazi-76469723a/'),
+      'https://www.linkedin.com/in/awais-qazii'),
 
   // Project(
   //     'Food Recipe App',

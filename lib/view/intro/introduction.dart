@@ -7,13 +7,19 @@ class Introduction extends StatelessWidget {
   const Introduction({super.key});
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Row(
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    final heroHeight = (screenHeight - 130).clamp(560.0, 900.0);
+    return SizedBox(
+      height: heroHeight,
+      child: Row(
         children: [
           SizedBox(
             width: MediaQuery.sizeOf(context).width * 0.01,
           ),
-          if (!Responsive.isLargeMobile(context))  MenuButton(onTap: () => Scaffold.of(context).openDrawer(),),
+          if (!Responsive.isLargeMobile(context))
+            MenuButton(
+              onTap: () => Scaffold.of(context).openDrawer(),
+            ),
           SizedBox(
             width: MediaQuery.sizeOf(context).width * 0.02,
           ),

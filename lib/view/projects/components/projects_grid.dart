@@ -20,6 +20,8 @@ class ProjectGrid extends StatelessWidget {
     return ValueListenableBuilder<ThemeMode>(
       builder: (context, value, child) {
         return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
           padding: const EdgeInsets.symmetric(horizontal: 30),
           itemCount: projectList.length,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

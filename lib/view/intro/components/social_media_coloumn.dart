@@ -11,8 +11,8 @@ class SocialMediaIconColumn extends StatelessWidget {
       children: [
         SocialMediaIcon(
             icon: 'assets/icons/linkedin.svg',
-            onTap: () => launchUrl(Uri.parse(
-                'https://www.linkedin.com/in/awais-qazi-76469723a/'))),
+            onTap: () =>
+                launchUrl(Uri.parse('https://www.linkedin.com/in/awais-qazii'))),
         SocialMediaIcon(
           icon: 'assets/icons/github.svg',
           onTap: () => launchUrl(Uri.parse('https://github.com/AwaisQazii')),

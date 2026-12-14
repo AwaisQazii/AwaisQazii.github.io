@@ -14,9 +14,9 @@ class PersonalInfo extends StatelessWidget {
         const SizedBox(
           height: defaultPadding / 2,
         ),
-        const AreaInfoText(title: 'Contact', text: '03440215486'),
+        const AreaInfoText(title: 'Contact', text: '03180215289'),
         const AreaInfoText(title: 'Email', text: 'awaisqazi6391@gmail.com'),
-        const AreaInfoText(title: 'LinkedIn', text: '@awais-qazi-76469723a'),
+        const AreaInfoText(title: 'LinkedIn', text: '@awais-qazii'),
         const AreaInfoText(title: 'Github', text: '@AwaisQazii'),
         const SizedBox(
           height: defaultPadding,

@@ -17,9 +17,44 @@ class MainView extends StatefulWidget {
   State<MainView> createState() => _MainViewState();
 }
 
-class _MainViewState extends State<MainView> {
+class _MainViewState extends State<MainView> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    portfolioScrollController.addListener(syncActiveSectionFromScroll);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final initialSection = PortfolioSection.fromFragment(Uri.base.fragment);
+      if (initialSection != null && initialSection != PortfolioSection.home) {
+        scrollToSection(initialSection, animate: false, syncUrl: false);
+      }
+    });
+  }
+
+  @override
+  Future<bool> didPushRouteInformation(RouteInformation routeInformation) async {
+    final fragment = routeInformation.uri.fragment.isNotEmpty
+        ? routeInformation.uri.fragment
+        : routeInformation.uri.path;
+    final section = PortfolioSection.fromFragment(fragment);
+    if (section != null) {
+      await scrollToSection(section, animate: true, syncUrl: false);
+      return true;
+    }
+    return false;
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    portfolioScrollController.removeListener(syncActiveSectionFromScroll);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final sections = PortfolioSection.values;
     return Scaffold(
       drawer: const CustomDrawer(),
       body: Center(
@@ -37,22 +72,30 @@ class _MainViewState extends State<MainView> {
               child: TopNavigationBar(),
             ),
             if (Responsive.isLargeMobile(context))
-              const Row(
-                children: [
-                  Spacer(),
-                  NavigationButtonList(),
-                  Spacer(),
-                ],
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: defaultPadding / 2),
+                child: Center(child: NavigationButtonList()),
               ),
             Expanded(
               flex: 9,
-              child: PageView(
-                scrollDirection: Axis.vertical,
-                physics: const NeverScrollableScrollPhysics(),
-                controller: controller,
-                children: [...widget.pages],
+              child: SingleChildScrollView(
+                controller: portfolioScrollController,
+                physics: const BouncingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
+                child: Column(
+                  children: List.generate(widget.pages.length, (index) {
+                    if (index < sections.length) {
+                      return KeyedSubtree(
+                        key: sectionKeys[sections[index]],
+                        child: widget.pages[index],
+                      );
+                    }
+                    return widget.pages[index];
+                  }),
+                ),
               ),
-            )
+            ),
           ],
         ),
       ),

@@ -16,8 +16,7 @@ class ContactIcon extends StatelessWidget {
           const Spacer(),
           IconButton(
               onPressed: () {
-                launchUrl(Uri.parse(
-                    'https://www.linkedin.com/in/awais-qazi-76469723a/'));
+                launchUrl(Uri.parse('https://www.linkedin.com/in/awais-qazii'));
               },
               icon: SvgPicture.asset('assets/icons/linkedin.svg')),
           IconButton(
