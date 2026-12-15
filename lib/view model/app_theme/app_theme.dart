@@ -77,10 +77,10 @@ ThemeData lightTheme(BuildContext context) {
   return ThemeData(
     brightness: Brightness.light,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: accentPrimary,
+      seedColor: accentPrimaryLightMode,
       brightness: Brightness.light,
-      primary: accentPrimary,
-      secondary: accentBlue,
+      primary: accentPrimaryLightMode,
+      secondary: accentPrimary,
       surface: lightSurfaceColor,
     ),
     scaffoldBackgroundColor: primaryColor,

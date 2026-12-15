@@ -8,24 +8,26 @@ class ConnectButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final buttonColor = isDark ? accentPrimary : accentPrimaryLightMode;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: defaultPadding),
       child: InkWell(
         onTap: () {
           launchUrl(Uri.parse('https://wa.me/923180215289'));
         },
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
             height: 44,
             padding: const EdgeInsets.symmetric(horizontal: 18),
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
-                color: accentPrimary,
+                color: buttonColor,
                 boxShadow: [
                   BoxShadow(
-                      color: accentPrimary.withValues(alpha: 0.25),
+                      color: buttonColor.withValues(alpha: isDark ? 0.35 : 0.22),
                       offset: const Offset(0, 4),
-                      blurRadius: 12),
+                      blurRadius: 14),
                 ]),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,

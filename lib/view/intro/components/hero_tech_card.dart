@@ -43,15 +43,15 @@ class _HeroTechCardState extends State<HeroTechCard>
     );
 
     final keywordColor =
-        isDark ? const Color(0xFFA1A1AA) : const Color(0xFF52525B);
+        isDark ? bodyTextColor : lightMutedTextColor;
     final classColor =
-        isDark ? accentSecondary : accentPrimary;
+        isDark ? accentPrimary : accentPrimaryLightMode;
     final stringColor =
-        isDark ? const Color(0xFFE4E4E7) : const Color(0xFF09090B);
+        isDark ? darkTextColor : lightTextColor;
     final propColor =
-        isDark ? const Color(0xFF34D399) : const Color(0xFF047857);
+        isDark ? const Color(0xFF34D399) : accentPrimaryLightMode;
     final punctColor =
-        isDark ? const Color(0xFF71717A) : const Color(0xFF71717A);
+        isDark ? accentTertiary : lightMutedTextColor;
 
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),

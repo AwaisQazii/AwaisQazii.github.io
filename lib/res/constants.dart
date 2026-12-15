@@ -1,24 +1,28 @@
 import 'package:flutter/material.dart';
 
-// Executive Monochrome Zinc + Emerald Tech Palette (No Blue / No Gradients)
-const primaryColor = Color(0xFFFAFAFA);
-const lightSurfaceColor = Color(0xFFFFFFFF);
-const lightBorderColor = Color(0xFFE4E4E7);
-const lightTextColor = Color(0xFF09090B);
-const lightMutedTextColor = Color(0xFF52525B);
+// 60 / 30 / 10 Midnight Navy + Dark Steel + Crisp Emerald Theme
+// Light Mode (Clean Cool-Slate Precision Counterpart)
+const primaryColor = Color(0xFFF4F7FB); // 60% Cool Mist Background
+const lightSurfaceColor = Color(0xFFFFFFFF); // 30% Pure Ice White Cards
+const lightSecondarySurface = Color(0xFFEDF2F7); // Elevated Light Surface
+const lightBorderColor = Color(0xFFDCE4EE); // Crisp Cool Slate Hairline
+const lightTextColor = Color(0xFF0B111E); // Midnight Navy Headings
+const lightMutedTextColor = Color(0xFF475569); // Cool Slate Body
 
-const bgColor = Color(0xFF09090B);
-const darkColor = Color(0xFF111114);
-const secondaryColor = Color(0xFF18181B);
-const darkBorderColor = Color(0xFF27272A);
-const darkTextColor = Color(0xFFFAFAFA);
-const bodyTextColor = Color(0xFFA1A1AA);
+// Dark Mode (Exact Reference Palette)
+const bgColor = Color(0xFF0B111E); // 60% Midnight Navy
+const darkColor = Color(0xFF131C31); // 30% Dark Steel Surface & Cards
+const secondaryColor = Color(0xFF1A2540); // Elevated Steel Hover Surface
+const darkBorderColor = Color(0xFF1E2B45); // Steel Hairline Border
+const darkTextColor = Color(0xFFF1F5F9); // Ice White Headings
+const bodyTextColor = Color(0xFF94A3B8); // Slate Gray Body Text
 
-// Refined Executive Emerald & Warm Neutral Accents
-const accentPrimary = Color(0xFF059669); // Emerald-600 (high contrast with white text)
-const accentSecondary = Color(0xFF10B981); // Emerald-500 (crisp on dark surfaces)
-const accentTertiary = Color(0xFF71717A); // Zinc-500 neutral accent
-const accentBlue = Color(0xFF10B981); // Kept symbol name, mapped to Emerald
+// 10% Accent — Crisp Emerald
+const accentPrimary = Color(0xFF10B981); // Crisp Emerald (#10B981)
+const accentPrimaryLightMode = Color(0xFF059669); // Emerald-600 for light-mode contrast
+const accentSecondary = Color(0xFF10B981); // Crisp Emerald (#10B981)
+const accentTertiary = Color(0xFF64748B); // Muted Steel
+const accentBlue = Color(0xFF10B981); // Unified Crisp Emerald
 
 const accentGradient = LinearGradient(
   begin: Alignment.topLeft,

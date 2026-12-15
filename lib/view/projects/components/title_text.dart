@@ -31,8 +31,8 @@ class TitleText extends StatelessWidget {
           title,
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
                 color: Theme.of(context).brightness == Brightness.dark
-                    ? accentSecondary
-                    : accentPrimary,
+                    ? accentPrimary
+                    : accentPrimaryLightMode,
                 fontSize: fontSize,
                 fontWeight: FontWeight.w800,
               ),

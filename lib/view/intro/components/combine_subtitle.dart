@@ -10,8 +10,8 @@ class CombineSubtitleText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accentColor = Theme.of(context).brightness == Brightness.dark
-        ? accentSecondary
-        : accentPrimary;
+        ? accentPrimary
+        : accentPrimaryLightMode;
     return Wrap(
       alignment: WrapAlignment.start,
       children: [

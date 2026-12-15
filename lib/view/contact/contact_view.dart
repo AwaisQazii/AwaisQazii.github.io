@@ -172,7 +172,9 @@ class _ContactViewState extends State<ContactView> {
                               icon: const Icon(Icons.send_rounded, size: 16),
                               label: const Text('Send Email'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: accentPrimary,
+                                backgroundColor: isDark
+                                    ? accentPrimary
+                                    : accentPrimaryLightMode,
                                 foregroundColor: Colors.white,
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 18,

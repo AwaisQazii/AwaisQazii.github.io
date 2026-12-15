@@ -8,21 +8,24 @@ class DownloadButton extends StatelessWidget {
   const DownloadButton({super.key});
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final buttonColor = isDark ? accentPrimary : accentPrimaryLightMode;
     return InkWell(
       onTap: () {
         launchUrl(Uri.parse(
             'https://drive.google.com/file/d/1medcUpX_6joC4Mq4PaSTD-doIsPo_6U3/view?usp=drivesdk'));
       },
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(
-            vertical: defaultPadding / 1.5, horizontal: defaultPadding * 2),
+            vertical: defaultPadding / 1.5, horizontal: defaultPadding * 1.8),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          color: accentPrimary,
+          color: buttonColor,
           boxShadow: [
             BoxShadow(
-              color: accentPrimary.withValues(alpha: 0.25),
+              color: buttonColor.withValues(alpha: isDark ? 0.35 : 0.22),
               offset: const Offset(0, 4),
               blurRadius: 14,
             ),

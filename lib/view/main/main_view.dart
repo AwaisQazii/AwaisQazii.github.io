@@ -56,10 +56,21 @@ class _MainViewState extends State<MainView> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final sections = PortfolioSection.values;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       drawer: const CustomDrawer(),
       body: Stack(
         children: [
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(
+                painter: _TechGridPainter(
+                  lineColor: (isDark ? darkBorderColor : lightBorderColor)
+                      .withValues(alpha: isDark ? 0.35 : 0.55),
+                ),
+              ),
+            ),
+          ),
           Center(
             child: Column(
               children: [
@@ -112,4 +123,29 @@ class _MainViewState extends State<MainView> with WidgetsBindingObserver {
       ),
     );
   }
+}
+
+class _TechGridPainter extends CustomPainter {
+  const _TechGridPainter({required this.lineColor});
+
+  final Color lineColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = lineColor
+      ..strokeWidth = 0.8;
+
+    const spacing = 48.0;
+    for (double x = 0; x <= size.width; x += spacing) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
+    }
+    for (double y = 0; y <= size.height; y += spacing) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _TechGridPainter oldDelegate) =>
+      oldDelegate.lineColor != lineColor;
 }

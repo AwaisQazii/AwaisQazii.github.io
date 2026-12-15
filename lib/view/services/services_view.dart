@@ -171,10 +171,11 @@ class ServicesView extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
-                      color: accentPrimary,
+                      color: isDark ? accentPrimary : accentPrimaryLightMode,
                       boxShadow: [
                         BoxShadow(
-                          color: accentPrimary.withValues(alpha: 0.25),
+                          color: (isDark ? accentPrimary : accentPrimaryLightMode)
+                              .withValues(alpha: isDark ? 0.32 : 0.2),
                           offset: const Offset(0, 4),
                           blurRadius: 14,
                         ),

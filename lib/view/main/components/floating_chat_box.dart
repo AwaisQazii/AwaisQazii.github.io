@@ -238,7 +238,9 @@ class _FloatingChatBoxState extends State<FloatingChatBox> {
                           icon: const Icon(Icons.send_rounded, size: 16),
                           label: const Text('Send via Email'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: accentPrimary,
+                            backgroundColor: isDark
+                                ? accentPrimary
+                                : accentPrimaryLightMode,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             shape: RoundedRectangleBorder(
@@ -264,10 +266,11 @@ class _FloatingChatBoxState extends State<FloatingChatBox> {
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(28),
-                color: accentPrimary,
+                color: isDark ? accentPrimary : accentPrimaryLightMode,
                 boxShadow: [
                   BoxShadow(
-                    color: accentPrimary.withValues(alpha: 0.35),
+                    color: (isDark ? accentPrimary : accentPrimaryLightMode)
+                        .withValues(alpha: isDark ? 0.38 : 0.24),
                     blurRadius: 18,
                     offset: const Offset(0, 6),
                   ),

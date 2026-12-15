@@ -20,10 +20,11 @@ class _TopNavigationBarState extends State<TopNavigationBar> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       decoration: BoxDecoration(
+        color: (isDark ? bgColor : primaryColor).withValues(alpha: 0.92),
         border: Border(
           bottom: BorderSide(
             color: isDark
-                ? darkBorderColor.withValues(alpha: 0.6)
+                ? darkBorderColor.withValues(alpha: 0.85)
                 : lightBorderColor,
             width: 1,
           ),
