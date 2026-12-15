@@ -73,7 +73,7 @@ I welcome contributions and suggestions from the community! If you come across a
 Your feedback and thoughts are highly valued. Feel free to connect with me through:
 
 - **Email:** awaisqazi6391@gmail.com
-- **LinkedIn:** [Awais Qazi](https://www.linkedin.com/in/awais-qazi-76469723a/)
+- **LinkedIn:** [Awais Qazi](https://www.linkedin.com/in/awais-qazii/)
 
 ## License
 
