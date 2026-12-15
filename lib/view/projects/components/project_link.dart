@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_portfolio/main.dart';
+import 'package:flutter_portfolio/res/constants.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../model/project_model.dart';
@@ -11,29 +11,31 @@ class ProjectLinks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = MyApp.of(context).notifier.value;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Row(
       children: [
-        // Row(
-        //   children: [
-        //     const Text('Check on Github',style: TextStyle(color: Colors.white),overflow: TextOverflow.ellipsis),
-        //     IconButton(onPressed: () {launchUrl(Uri.parse(projectList[index].link));}, icon: SvgPicture.asset('assets/icons/github.svg')),
-        //   ],
-        // ),
         const Spacer(),
-        TextButton(
-            onPressed: () {
-              launchUrl(Uri.parse(projectList[index].link));
-            },
-            child: Text(
-              'Read More>>',
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                  color: theme == ThemeMode.dark ? Colors.amber : Colors.black,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 10),
-            ))
+        TextButton.icon(
+          onPressed: () {
+            launchUrl(Uri.parse(projectList[index].link));
+          },
+          iconAlignment: IconAlignment.end,
+          icon: Icon(
+            Icons.arrow_outward_rounded,
+            size: 14,
+            color: isDark ? accentSecondary : accentPrimary,
+          ),
+          label: Text(
+            'Explore',
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: isDark ? accentSecondary : accentPrimary,
+              fontWeight: FontWeight.w600,
+              fontSize: 12,
+            ),
+          ),
+        ),
       ],
     );
   }

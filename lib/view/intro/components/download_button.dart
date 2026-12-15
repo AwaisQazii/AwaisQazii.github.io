@@ -11,27 +11,25 @@ class DownloadButton extends StatelessWidget {
     return InkWell(
       onTap: () {
         launchUrl(Uri.parse(
-            'https://drive.google.com/file/d/1rMwmnxwJx97jnGaKpAIWLtFU-1TERcYS/view?usp=drivesdk'));
+            'https://drive.google.com/file/d/1medcUpX_6joC4Mq4PaSTD-doIsPo_6U3/view?usp=drivesdk'));
       },
       child: Container(
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(
             vertical: defaultPadding / 1.5, horizontal: defaultPadding * 2),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: const [
-            BoxShadow(color: Colors.blue, offset: Offset(0, -1), blurRadius: 5),
-            BoxShadow(color: Colors.red, offset: Offset(0, 1), blurRadius: 5),
+          borderRadius: BorderRadius.circular(12),
+          color: accentPrimary,
+          boxShadow: [
+            BoxShadow(
+              color: accentPrimary.withValues(alpha: 0.25),
+              offset: const Offset(0, 4),
+              blurRadius: 14,
+            ),
           ],
-          gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Colors.pink,
-                Colors.blue.shade900,
-              ]),
         ),
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               'Download CV',

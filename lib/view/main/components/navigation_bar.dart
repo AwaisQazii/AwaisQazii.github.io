@@ -17,8 +17,19 @@ class TopNavigationBar extends StatefulWidget {
 class _TopNavigationBarState extends State<TopNavigationBar> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Row(
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: isDark
+                ? darkBorderColor.withValues(alpha: 0.6)
+                : lightBorderColor,
+            width: 1,
+          ),
+        ),
+      ),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           const Spacer(),
@@ -27,13 +38,12 @@ class _TopNavigationBarState extends State<TopNavigationBar> {
             child: !Responsive.isLargeMobile(context)
                 ? Image.asset(
                     'assets/images/triange_icon.png',
-                    color: Theme.of(context).textTheme.bodyMedium?.color,
+                    color: isDark ? accentSecondary : accentPrimary,
                   )
                 : MenuButton(
                     onTap: () => Scaffold.of(context).openDrawer(),
                   ),
           ),
-          // if(Responsive.isLargeMobile(context)) MenuButton(),
           const Spacer(
             flex: 2,
           ),
@@ -44,23 +54,40 @@ class _TopNavigationBarState extends State<TopNavigationBar> {
           ),
           const ConnectButton(),
           const Spacer(),
-          buildSwitch(),
+          buildThemeToggle(isDark),
           const Spacer(),
         ],
       ),
     );
   }
 
-  Switch buildSwitch() {
+  Widget buildThemeToggle(bool isDark) {
     final myApp = MyApp.of(context);
-    return Switch(
-      value: myApp.notifier.value == ThemeMode.dark,
-      onChanged: (value) {
-        setState(() {
-          myApp.notifier.value =
-              myApp.notifier.value == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
-        });
-      },
+    return Tooltip(
+      message: isDark ? 'Switch to light mode' : 'Switch to dark mode',
+      child: InkWell(
+        onTap: () {
+          setState(() {
+            myApp.notifier.value = isDark ? ThemeMode.light : ThemeMode.dark;
+          });
+        },
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            color: isDark ? secondaryColor : lightSurfaceColor,
+            border: Border.all(
+              color: isDark ? darkBorderColor : lightBorderColor,
+            ),
+          ),
+          child: Icon(
+            isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+            size: 18,
+            color: isDark ? accentSecondary : accentPrimary,
+          ),
+        ),
+      ),
     );
   }
 }

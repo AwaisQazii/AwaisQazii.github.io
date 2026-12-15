@@ -29,19 +29,18 @@ class _ProjectStackState extends State<ProjectStack> {
       onTap: () {
         ImageViewer(context, projectList[widget.index].image);
       },
-      borderRadius: BorderRadius.circular(30),
+      borderRadius: BorderRadius.circular(19),
       child: ValueListenableBuilder<ThemeMode>(
         builder: (context, value, child) {
+          final isDark = value == ThemeMode.dark;
           return AnimatedContainer(
             padding: const EdgeInsets.only(
                 left: defaultPadding, right: defaultPadding, top: defaultPadding),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(30),
-              color: MyApp.of(context).notifier.value == ThemeMode.light
-                  ? Colors.white70
-                  : Colors.black,
+              borderRadius: BorderRadius.circular(19),
+              color: isDark ? darkColor : lightSurfaceColor,
             ),
-            duration: const Duration(milliseconds: 500),
+            duration: const Duration(milliseconds: 300),
             child: ProjectDetail(
               index: widget.index,
             ),

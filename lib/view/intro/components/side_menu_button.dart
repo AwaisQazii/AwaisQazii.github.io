@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_portfolio/main.dart';
 
 import '../../../res/constants.dart';
 
@@ -24,40 +23,30 @@ class MenuButton extends StatelessWidget {
                 height: defaultPadding * 2.0 * value,
                 width: defaultPadding * 2.0 * value,
                 decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color: Colors.black,
+                    borderRadius: BorderRadius.circular(12),
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? secondaryColor
+                        : lightSurfaceColor,
+                    border: Border.all(
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? darkBorderColor
+                          : lightBorderColor,
+                    ),
                     boxShadow: [
                       BoxShadow(
-                          color: Colors.pinkAccent.withValues(alpha: .5),
-                          offset: const Offset(1, 1)),
-                      BoxShadow(
-                          color: Colors.blue.withValues(alpha: .5),
-                          offset: const Offset(-1, -1)),
+                          color: accentPrimary.withValues(alpha: 0.25),
+                          blurRadius: 10,
+                          offset: const Offset(0, 2)),
                     ]),
                 child: Center(
-                    child: ShaderMask(
-                  shaderCallback: (bounds) {
-                    if (MyApp.of(context).notifier.value == ThemeMode.light) {
-                      return const LinearGradient(colors: [
-                        Colors.white,
-                        Colors.white,
-                      ]).createShader(
-                        bounds,
-                      );
-                    }
-                    return LinearGradient(colors: [
-                      Colors.pink,
-                      Colors.blue.shade900,
-                    ]).createShader(
-                      bounds,
-                    );
-                  },
                   child: Icon(
                     Icons.menu,
-                    color: Colors.white,
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? accentSecondary
+                        : accentPrimary,
                     size: defaultPadding * 1.2 * value,
                   ),
-                )),
+                ),
               ),
             );
           },

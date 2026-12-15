@@ -1,6 +1,5 @@
-// import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_portfolio/view%20model/responsive.dart';
+import 'package:flutter_portfolio/res/constants.dart';
 
 class AnimatedDescriptionText extends StatelessWidget {
   const AnimatedDescriptionText(
@@ -11,34 +10,41 @@ class AnimatedDescriptionText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primary = Theme.of(context).textTheme.bodyMedium?.color;
-    return TweenAnimationBuilder(
-      tween: Tween(begin: start, end: end),
-      duration: const Duration(milliseconds: 200),
-      builder: (context, value, child) {
-        return RichText(
-          text: TextSpan(
-            children: [
-              TextSpan(
-                  style: TextStyle(color: primary),
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final muted = isDark ? bodyTextColor : lightMutedTextColor;
+    final highlight = isDark ? darkTextColor : lightTextColor;
+
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 560),
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: start, end: end),
+        duration: const Duration(milliseconds: 200),
+        builder: (context, value, child) {
+          return RichText(
+            text: TextSpan(
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: muted,
+                    fontSize: value,
+                    height: 1.65,
+                  ),
+              children: [
+                const TextSpan(text: 'Architecting '),
+                TextSpan(
+                  text: 'next-generation mobile, web, and AI-powered products',
+                  style: TextStyle(
+                    color: highlight,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const TextSpan(
                   text:
-                      'Experienced Mobile Development Specialist and ${Responsive.isMobile(context) ? '\n' : ''}Software Engineer adept in Flutter with a${Responsive.isDesktop(context) || Responsive.isMobile(context) ? '\n' : ''}proven track record of delivering innovative ${Responsive.isLargeMobile(context) || Responsive.isMobile(context) ? '\n' : ''}mobile solutions.\n'),
-              // TextSpan(
-              //     style: TextStyle(color: primary),
-              //     text: 'Founder of '),
-              // TextSpan(
-              //     style: const TextStyle(color: Colors.red, fontWeight: FontWeight.w800),
-              //     text: 'MobilePulse',
-              //     recognizer: TapGestureRecognizer()
-              //       ..onTap = () => showMobilePulseDialog(context)),
-              TextSpan(
-                  style: TextStyle(color: primary),
-                  text:
-                      'Dedicated to crafting${Responsive.isLargeMobile(context) || Responsive.isMobile(context) ? '\n' : ' '}user-centric applications${Responsive.isDesktop(context) || Responsive.isMobile(context) ? '\n' : ' '}that drive engagement and enhance user experiences.')
-            ],
-          ),
-        );
-      },
+                      ' engineered for speed and scale. From high-trust FinTech platforms and enterprise ecosystems to custom APIs and intelligent chatbots—turning ambitious visions into resilient software.',
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 

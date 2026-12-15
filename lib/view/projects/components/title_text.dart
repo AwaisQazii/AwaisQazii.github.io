@@ -1,5 +1,5 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter_portfolio/res/constants.dart';
 
 import '../../../view model/responsive.dart';
 
@@ -11,54 +11,32 @@ class TitleText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final fontSize = !Responsive.isDesktop(context)
+        ? Responsive.isLargeMobile(context)
+            ? 26.0
+            : 34.0
+        : 46.0;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
           '$prefix ',
-          style: Theme.of(context).textTheme.titleMedium!.copyWith(
-              color: Theme.of(context).textTheme.bodyMedium?.color,
-              fontSize: !Responsive.isDesktop(context)
-                  ? Responsive.isLargeMobile(context)
-                      ? 20
-                      : 30
-                  : 50,
-              fontWeight: FontWeight.bold),
-        ),
-        kIsWeb && Responsive.isDesktop(context)
-            ? ShaderMask(
-                shaderCallback: (bounds) {
-                  return const LinearGradient(
-                      end: Alignment.centerRight,
-                      begin: Alignment.centerLeft,
-                      colors: [
-                        Colors.pink,
-                        Colors.cyanAccent,
-                      ]).createShader(bounds);
-                },
-                child: Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                      color: Colors.white,
-                      fontSize: !Responsive.isDesktop(context)
-                          ? Responsive.isLargeMobile(context)
-                              ? 20
-                              : 30
-                          : 50,
-                      fontWeight: FontWeight.bold),
-                ),
-              )
-            : Text(
-                title,
-                style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                    color: Colors.white,
-                    fontSize: !Responsive.isDesktop(context)
-                        ? Responsive.isLargeMobile(context)
-                            ? 20
-                            : 30
-                        : 50,
-                    fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                color: Theme.of(context).textTheme.bodyMedium?.color,
+                fontSize: fontSize,
+                fontWeight: FontWeight.w800,
               ),
+        ),
+        Text(
+          title,
+          style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? accentSecondary
+                    : accentPrimary,
+                fontSize: fontSize,
+                fontWeight: FontWeight.w800,
+              ),
+        ),
       ],
     );
   }

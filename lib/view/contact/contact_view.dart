@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_portfolio/main.dart';
 import 'package:flutter_portfolio/view/projects/components/title_text.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -42,12 +41,11 @@ class _ContactViewState extends State<ContactView> {
   }
 
   Future<void> _launchEmail() async {
+    const subject = 'Business Inquiry — Software Engineering & Consulting';
     final uri = Uri(
       scheme: 'mailto',
       path: _email,
-      queryParameters: {
-        'subject': 'Project Inquiry — Flutter Development',
-      },
+      query: 'subject=${Uri.encodeComponent(subject)}',
     );
     await launchUrl(uri);
   }
@@ -55,7 +53,7 @@ class _ContactViewState extends State<ContactView> {
   @override
   Widget build(BuildContext context) {
     final isMobile = Responsive.isLargeMobile(context);
-    final isDark = MyApp.of(context).notifier.value == ThemeMode.dark;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = Theme.of(context).textTheme.bodyMedium?.color;
 
     return Padding(
@@ -82,189 +80,185 @@ class _ContactViewState extends State<ContactView> {
             constraints: const BoxConstraints(maxWidth: 860),
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(1.5),
+              padding: EdgeInsets.all(
+                isMobile ? defaultPadding * 1.2 : defaultPadding * 2,
+              ),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                gradient:
-                    const LinearGradient(colors: [Colors.pink, Colors.blue]),
+                borderRadius: BorderRadius.circular(22),
+                color: isDark ? darkColor : lightSurfaceColor,
+                border: Border.all(
+                  color: isDark ? darkBorderColor : lightBorderColor,
+                ),
                 boxShadow: [
                   BoxShadow(
-                    color: (isDark ? Colors.pink : Colors.grey)
-                        .withValues(alpha: 0.25),
-                    blurRadius: 18,
-                    offset: const Offset(-2, 0),
-                  ),
-                  BoxShadow(
-                    color: (isDark ? Colors.blue : Colors.grey)
-                        .withValues(alpha: 0.25),
-                    blurRadius: 18,
-                    offset: const Offset(2, 0),
+                    color: (isDark ? accentPrimary : Colors.black)
+                        .withValues(alpha: isDark ? 0.16 : 0.06),
+                    blurRadius: 28,
+                    offset: const Offset(0, 10),
                   ),
                 ],
               ),
-              child: Container(
-                padding: EdgeInsets.all(
-                  isMobile ? defaultPadding * 1.2 : defaultPadding * 2,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(22.5),
-                  color: isDark ? Colors.black : Colors.white,
-                ),
-                child: Column(
-                  children: [
-                    // Primary Email Block
-                    Container(
-                      padding: const EdgeInsets.all(defaultPadding),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        color: isDark
-                            ? Colors.white.withValues(alpha: 0.05)
-                            : Colors.grey.withValues(alpha: 0.08),
-                      ),
-                      child: Wrap(
-                        alignment: WrapAlignment.spaceBetween,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        spacing: defaultPadding,
-                        runSpacing: defaultPadding,
-                        children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              ShaderMask(
-                                shaderCallback: (bounds) =>
-                                    const LinearGradient(
-                                  colors: [Colors.pink, Colors.blue],
-                                ).createShader(bounds),
-                                child: const Icon(
-                                  Icons.email_outlined,
-                                  color: Colors.white,
-                                  size: 32,
-                                ),
-                              ),
-                              const SizedBox(width: 14),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'DIRECT EMAIL (PREFERRED)',
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.bold,
-                                      letterSpacing: 1.1,
-                                      color: isDark
-                                          ? Colors.amber
-                                          : Colors.pink.shade700,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  SelectableText(
-                                    _email,
-                                    style: TextStyle(
-                                      fontSize: isMobile ? 14 : 17,
-                                      fontWeight: FontWeight.bold,
-                                      color:
-                                          isDark ? Colors.white : Colors.black,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                          Wrap(
-                            spacing: 10,
-                            runSpacing: 10,
-                            children: [
-                              ElevatedButton.icon(
-                                onPressed: _launchEmail,
-                                icon: const Icon(Icons.send_rounded, size: 16),
-                                label: const Text('Send Email'),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.pink,
-                                  foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 18,
-                                    vertical: 12,
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(14),
-                                  ),
-                                ),
-                              ),
-                              OutlinedButton.icon(
-                                onPressed: _copyEmail,
-                                icon: Icon(
-                                  _emailCopied
-                                      ? Icons.check_rounded
-                                      : Icons.copy_rounded,
-                                  size: 16,
-                                  color: _emailCopied
-                                      ? Colors.greenAccent
-                                      : (isDark
-                                          ? Colors.white
-                                          : Colors.black87),
-                                ),
-                                label: Text(
-                                  _emailCopied ? 'Copied!' : 'Copy Email',
-                                  style: TextStyle(
-                                    color: _emailCopied
-                                        ? Colors.greenAccent
-                                        : (isDark
-                                            ? Colors.white
-                                            : Colors.black87),
-                                  ),
-                                ),
-                                style: OutlinedButton.styleFrom(
-                                  side: BorderSide(
-                                    color: _emailCopied
-                                        ? Colors.greenAccent
-                                        : Colors.blueAccent,
-                                  ),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 18,
-                                    vertical: 12,
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(14),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
+              child: Column(
+                children: [
+                  // Primary Email Block
+                  Container(
+                    padding: const EdgeInsets.all(defaultPadding),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      color: isDark
+                          ? secondaryColor
+                          : primaryColor,
+                      border: Border.all(
+                        color: isDark ? darkBorderColor : lightBorderColor,
                       ),
                     ),
-                    const SizedBox(height: defaultPadding * 1.4),
-                    // Secondary quick channels
-                    Wrap(
-                      alignment: WrapAlignment.center,
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       spacing: defaultPadding,
-                      runSpacing: defaultPadding * 0.75,
+                      runSpacing: defaultPadding,
                       children: [
-                        _QuickContactChip(
-                          icon: FontAwesomeIcons.linkedin,
-                          label: 'LinkedIn',
-                          sublabel: 'Connect professionally',
-                          accentColor: Colors.lightBlueAccent,
-                          onTap: () => launchUrl(Uri.parse(_linkedinUrl)),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: accentPrimary.withValues(alpha: 0.14),
+                              ),
+                              child: Icon(
+                                Icons.email_outlined,
+                                color: isDark ? accentSecondary : accentPrimary,
+                                size: 26,
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'DIRECT EMAIL (PREFERRED)',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 1.1,
+                                    color: isDark
+                                        ? accentSecondary
+                                        : accentPrimary,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                SelectableText(
+                                  _email,
+                                  style: TextStyle(
+                                    fontSize: isMobile ? 14 : 17,
+                                    fontWeight: FontWeight.bold,
+                                    color: isDark
+                                        ? darkTextColor
+                                        : lightTextColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
-                        _QuickContactChip(
-                          icon: FontAwesomeIcons.github,
-                          label: 'GitHub',
-                          sublabel: '@AwaisQazii',
-                          accentColor: isDark ? Colors.white : Colors.black87,
-                          onTap: () => launchUrl(Uri.parse(_githubUrl)),
-                        ),
-                        _QuickContactChip(
-                          icon: FontAwesomeIcons.whatsapp,
-                          label: 'WhatsApp',
-                          sublabel: _phoneDisplay,
-                          accentColor: Colors.greenAccent,
-                          onTap: () => launchUrl(Uri.parse(_whatsappUrl)),
+                        Wrap(
+                          spacing: 10,
+                          runSpacing: 10,
+                          children: [
+                            ElevatedButton.icon(
+                              onPressed: _launchEmail,
+                              icon: const Icon(Icons.send_rounded, size: 16),
+                              label: const Text('Send Email'),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: accentPrimary,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 18,
+                                  vertical: 12,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                            ),
+                            OutlinedButton.icon(
+                              onPressed: _copyEmail,
+                              icon: Icon(
+                                _emailCopied
+                                    ? Icons.check_rounded
+                                    : Icons.copy_rounded,
+                                size: 16,
+                                color: _emailCopied
+                                    ? accentSecondary
+                                    : (isDark
+                                        ? darkTextColor
+                                        : lightTextColor),
+                              ),
+                              label: Text(
+                                _emailCopied ? 'Copied!' : 'Copy Email',
+                                style: TextStyle(
+                                  color: _emailCopied
+                                      ? accentSecondary
+                                      : (isDark
+                                          ? darkTextColor
+                                          : lightTextColor),
+                                ),
+                              ),
+                              style: OutlinedButton.styleFrom(
+                                side: BorderSide(
+                                  color: _emailCopied
+                                      ? accentSecondary
+                                      : (isDark
+                                          ? darkBorderColor
+                                          : lightBorderColor),
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 18,
+                                  vertical: 12,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: defaultPadding * 1.4),
+                  // Secondary quick channels
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: defaultPadding,
+                    runSpacing: defaultPadding * 0.75,
+                    children: [
+                      _QuickContactChip(
+                        icon: FontAwesomeIcons.linkedin,
+                        label: 'LinkedIn',
+                        sublabel: 'Connect professionally',
+                        accentColor: accentBlue,
+                        onTap: () => launchUrl(Uri.parse(_linkedinUrl)),
+                      ),
+                      _QuickContactChip(
+                        icon: FontAwesomeIcons.github,
+                        label: 'GitHub',
+                        sublabel: '@AwaisQazii',
+                        accentColor: isDark ? darkTextColor : lightTextColor,
+                        onTap: () => launchUrl(Uri.parse(_githubUrl)),
+                      ),
+                      _QuickContactChip(
+                        icon: FontAwesomeIcons.whatsapp,
+                        label: 'WhatsApp',
+                        sublabel: _phoneDisplay,
+                        accentColor: const Color(0xFF22C55E),
+                        onTap: () => launchUrl(Uri.parse(_whatsappUrl)),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ),
@@ -307,7 +301,7 @@ class _QuickContactChipState extends State<_QuickContactChip> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = MyApp.of(context).notifier.value == ThemeMode.dark;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
@@ -323,12 +317,12 @@ class _QuickContactChipState extends State<_QuickContactChip> {
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: _hover
-                  ? Colors.pinkAccent
-                  : (isDark ? Colors.white24 : Colors.black12),
+                  ? accentSecondary
+                  : (isDark ? darkBorderColor : lightBorderColor),
             ),
             color: isDark
-                ? Colors.white.withValues(alpha: _hover ? 0.08 : 0.03)
-                : Colors.grey.withValues(alpha: _hover ? 0.14 : 0.06),
+                ? (_hover ? secondaryColor : darkColor)
+                : (_hover ? primaryColor : lightSurfaceColor),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

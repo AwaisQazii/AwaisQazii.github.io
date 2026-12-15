@@ -1,13 +1,20 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../../res/constants.dart';
-import '../../../view model/responsive.dart';
 
 class AnimatedImageContainer extends StatefulWidget {
-  const AnimatedImageContainer(
-      {super.key, this.height = 300, this.width = 250});
+  const AnimatedImageContainer({
+    super.key,
+    this.height = 110,
+    this.width = 110,
+  });
+
   final double? width;
   final double? height;
+
   @override
   AnimatedImageContainerState createState() => AnimatedImageContainerState();
 }
@@ -15,13 +22,14 @@ class AnimatedImageContainer extends StatefulWidget {
 class AnimatedImageContainerState extends State<AnimatedImageContainer>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1000),
-    )..repeat(reverse: true); // Repeat the animation loop
+      duration: const Duration(milliseconds: 2200),
+    )..repeat();
   }
 
   @override
@@ -32,54 +40,41 @@ class AnimatedImageContainerState extends State<AnimatedImageContainer>
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final size = widget.width ?? 110;
+
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
-        final value = _controller.value;
+        final floatY = math.sin(_controller.value * 2 * math.pi) * 4.0;
         return Transform.translate(
-          offset: Offset(0, 2 * value), // Move the container up and down
+          offset: Offset(0, floatY),
           child: Container(
-            height: widget.height!,
-            width: widget.width!,
-            padding: const EdgeInsets.all(defaultPadding / 4),
+            height: widget.height ?? 110,
+            width: size,
+            alignment: Alignment.center,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(30),
-              gradient: const LinearGradient(colors: [
-                Colors.pinkAccent,
-                Colors.blue,
-              ]),
-              boxShadow: const [
+              borderRadius: BorderRadius.circular(24),
+              color: isDark ? darkColor : lightSurfaceColor,
+              border: Border.all(
+                color: isDark ? accentPrimary : accentPrimary,
+                width: 1.5,
+              ),
+              boxShadow: [
                 BoxShadow(
-                  color: Colors.pink,
-                  offset: Offset(-2, 0),
-                  blurRadius: 20,
-                ),
-                BoxShadow(
-                  color: Colors.blue,
-                  offset: Offset(2, 0),
+                  color: accentPrimary.withValues(alpha: isDark ? 0.22 : 0.12),
+                  offset: const Offset(0, 6),
                   blurRadius: 20,
                 ),
               ],
             ),
-            child: Container(
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: Colors.black,
-                borderRadius: BorderRadius.circular(30),
-              ),
-              child: Image.asset(
-                'assets/images/image.png',
-                height: Responsive.isLargeMobile(context)
-                    ? MediaQuery.sizeOf(context).width * 0.2
-                    : Responsive.isTablet(context)
-                        ? MediaQuery.sizeOf(context).width * 0.14
-                        : 200,
-                width: Responsive.isLargeMobile(context)
-                    ? MediaQuery.sizeOf(context).width * 0.2
-                    : Responsive.isTablet(context)
-                        ? MediaQuery.sizeOf(context).width * 0.14
-                        : 200,
-                fit: BoxFit.cover,
+            child: Text(
+              'OA',
+              style: GoogleFonts.spaceGrotesk(
+                fontSize: size * 0.36,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.5,
+                color: isDark ? accentSecondary : accentPrimary,
               ),
             ),
           ),

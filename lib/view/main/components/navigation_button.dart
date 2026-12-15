@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../res/constants.dart';
 
 class NavigationTextButton extends StatelessWidget {
   final VoidCallback onTap;
@@ -14,7 +15,9 @@ class NavigationTextButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final defaultColor = Theme.of(context).textTheme.bodyMedium?.color;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final defaultColor = isDark ? bodyTextColor : lightMutedTextColor;
+    final activeColor = isDark ? darkTextColor : lightTextColor;
     return TextButton(
       onPressed: onTap,
       child: Column(
@@ -23,20 +26,18 @@ class NavigationTextButton extends StatelessWidget {
           Text(
             text,
             style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: isActive ? Colors.pinkAccent : defaultColor,
+                  fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
+                  color: isActive ? activeColor : defaultColor,
                 ),
           ),
-          const SizedBox(height: 3),
+          const SizedBox(height: 4),
           AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
+            duration: const Duration(milliseconds: 220),
             height: 2,
-            width: isActive ? 22 : 0,
+            width: isActive ? 24 : 0,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(2),
-              gradient: const LinearGradient(
-                colors: [Colors.pink, Colors.blue],
-              ),
+              color: isDark ? accentSecondary : accentPrimary,
             ),
           ),
         ],

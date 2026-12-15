@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_portfolio/main.dart';
 import 'package:flutter_portfolio/view/projects/components/project_link.dart';
 
 import '../../../model/project_model.dart';
@@ -14,7 +13,7 @@ class ProjectDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.sizeOf(context);
-    final theme = MyApp.of(context).notifier.value;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -39,7 +38,8 @@ class ProjectDetail extends StatelessWidget {
         Text(
           projectList[index].description,
           style: TextStyle(
-              color: theme == ThemeMode.dark ? Colors.grey : Colors.black, height: 1.5),
+              color: isDark ? bodyTextColor : lightMutedTextColor,
+              height: 1.55),
           maxLines: size.width > 700 && size.width < 750
               ? 3
               : size.width < 470

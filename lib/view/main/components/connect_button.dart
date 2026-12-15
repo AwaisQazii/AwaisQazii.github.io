@@ -14,25 +14,18 @@ class ConnectButton extends StatelessWidget {
         onTap: () {
           launchUrl(Uri.parse('https://wa.me/923180215289'));
         },
-        borderRadius: BorderRadius.circular(defaultPadding + 10),
+        borderRadius: BorderRadius.circular(24),
         child: Container(
-            height: 60,
-            width: 150,
+            height: 44,
+            padding: const EdgeInsets.symmetric(horizontal: 18),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(defaultPadding),
-                gradient: LinearGradient(colors: [
-                  Colors.pink,
-                  Colors.blue.shade900,
-                ]),
-                boxShadow: const [
+                borderRadius: BorderRadius.circular(12),
+                color: accentPrimary,
+                boxShadow: [
                   BoxShadow(
-                      color: Colors.blue,
-                      offset: Offset(0, -1),
-                      blurRadius: defaultPadding / 4),
-                  BoxShadow(
-                      color: Colors.red,
-                      offset: Offset(0, 1),
-                      blurRadius: defaultPadding / 4),
+                      color: accentPrimary.withValues(alpha: 0.25),
+                      offset: const Offset(0, 4),
+                      blurRadius: 12),
                 ]),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -40,16 +33,16 @@ class ConnectButton extends StatelessWidget {
               children: [
                 const FaIcon(
                   FontAwesomeIcons.whatsapp,
-                  color: Colors.greenAccent,
+                  color: Colors.white,
                   size: 15,
                 ),
-                const SizedBox(width: defaultPadding / 4),
+                const SizedBox(width: 8),
                 Text(
-                  'Whatsapp',
-                  style: Theme.of(context).textTheme.labelSmall!.copyWith(
+                  'WhatsApp',
+                  style: Theme.of(context).textTheme.labelMedium!.copyWith(
                       color: Colors.white,
-                      letterSpacing: 1.2,
-                      fontWeight: FontWeight.bold),
+                      letterSpacing: 0.4,
+                      fontWeight: FontWeight.w600),
                 ),
               ],
             )),

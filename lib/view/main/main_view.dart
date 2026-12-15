@@ -6,6 +6,7 @@ import 'package:flutter_portfolio/view/main/components/navigation_bar.dart';
 
 import '../../view model/responsive.dart';
 import 'components/drawer/drawer.dart';
+import 'components/floating_chat_box.dart';
 import 'components/navigation_button_list.dart';
 
 class MainView extends StatefulWidget {
@@ -57,47 +58,57 @@ class _MainViewState extends State<MainView> with WidgetsBindingObserver {
     final sections = PortfolioSection.values;
     return Scaffold(
       drawer: const CustomDrawer(),
-      body: Center(
-        child: Column(
-          children: [
-            kIsWeb && !Responsive.isLargeMobile(context)
-                ? const SizedBox(
-                    height: defaultPadding * 2,
-                  )
-                : const SizedBox(
-                    height: defaultPadding / 2,
+      body: Stack(
+        children: [
+          Center(
+            child: Column(
+              children: [
+                kIsWeb && !Responsive.isLargeMobile(context)
+                    ? const SizedBox(
+                        height: defaultPadding,
+                      )
+                    : const SizedBox(
+                        height: defaultPadding / 2,
+                      ),
+                const SizedBox(
+                  height: 76,
+                  child: TopNavigationBar(),
+                ),
+                if (Responsive.isLargeMobile(context))
+                  const Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: defaultPadding / 2),
+                    child: Center(child: NavigationButtonList()),
                   ),
-            const SizedBox(
-              height: 80,
-              child: TopNavigationBar(),
-            ),
-            if (Responsive.isLargeMobile(context))
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: defaultPadding / 2),
-                child: Center(child: NavigationButtonList()),
-              ),
-            Expanded(
-              flex: 9,
-              child: SingleChildScrollView(
-                controller: portfolioScrollController,
-                physics: const BouncingScrollPhysics(
-                  parent: AlwaysScrollableScrollPhysics(),
+                Expanded(
+                  flex: 9,
+                  child: SingleChildScrollView(
+                    controller: portfolioScrollController,
+                    physics: const BouncingScrollPhysics(
+                      parent: AlwaysScrollableScrollPhysics(),
+                    ),
+                    child: Column(
+                      children: List.generate(widget.pages.length, (index) {
+                        if (index < sections.length) {
+                          return KeyedSubtree(
+                            key: sectionKeys[sections[index]],
+                            child: widget.pages[index],
+                          );
+                        }
+                        return widget.pages[index];
+                      }),
+                    ),
+                  ),
                 ),
-                child: Column(
-                  children: List.generate(widget.pages.length, (index) {
-                    if (index < sections.length) {
-                      return KeyedSubtree(
-                        key: sectionKeys[sections[index]],
-                        child: widget.pages[index],
-                      );
-                    }
-                    return widget.pages[index];
-                  }),
-                ),
-              ),
+              ],
             ),
-          ],
-        ),
+          ),
+          const Positioned(
+            right: 20,
+            bottom: 20,
+            child: FloatingChatBox(),
+          ),
+        ],
       ),
     );
   }

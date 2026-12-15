@@ -4,14 +4,14 @@ class AnimatedSubtitleText extends StatelessWidget {
   final double start;
   final double end;
   final String text;
-  final bool gradient;
+  final Color? color;
 
   const AnimatedSubtitleText({
     super.key,
     required this.start,
     required this.end,
     required this.text,
-    this.gradient = false,
+    this.color,
   });
 
   @override
@@ -23,16 +23,8 @@ class AnimatedSubtitleText extends StatelessWidget {
         return Text(
           text,
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-              color: Theme.of(context).textTheme.bodyMedium?.color,
+              color: color ?? Theme.of(context).textTheme.bodyMedium?.color,
               fontWeight: FontWeight.w900,
-              shadows: gradient
-                  ? [
-                      const Shadow(
-                          color: Colors.pink, offset: Offset(0, 2), blurRadius: 10),
-                      const Shadow(
-                          color: Colors.pink, offset: Offset(0, -2), blurRadius: 10),
-                    ]
-                  : [],
               height: 0,
               fontSize: value),
         );

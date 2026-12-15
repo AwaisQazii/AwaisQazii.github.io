@@ -43,10 +43,15 @@ class AnimatedLinearProgressIndicator extends StatelessWidget {
               const SizedBox(
                 height: defaultPadding / 2,
               ),
-              LinearProgressIndicator(
-                value: value,
-                backgroundColor: Colors.black,
-                color: Colors.amberAccent,
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: value,
+                  backgroundColor: Theme.of(context).brightness == Brightness.dark
+                      ? secondaryColor
+                      : lightBorderColor,
+                  color: accentSecondary,
+                ),
               ),
             ],
           );

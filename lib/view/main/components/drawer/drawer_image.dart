@@ -13,16 +13,12 @@ class DrawerImage extends StatelessWidget {
       padding: const EdgeInsets.all(defaultPadding / 6),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(50),
-          gradient: LinearGradient(
-            colors: [
-              Colors.pink,
-              Colors.blue.shade900,
-            ],
-          ),
-          boxShadow: const [
-            BoxShadow(color: Colors.pink, blurRadius: 10, offset: Offset(0, 2)),
+          color: accentPrimary,
+          boxShadow: [
             BoxShadow(
-                color: Colors.blue, blurRadius: 10, offset: Offset(0, -2)),
+                color: accentPrimary.withValues(alpha: 0.25),
+                blurRadius: 12,
+                offset: const Offset(0, 3)),
           ]),
       child: ClipRRect(
           borderRadius: BorderRadius.circular(50),

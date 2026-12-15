@@ -12,10 +12,13 @@ class AnimatedLoadingText extends StatelessWidget {
         duration: const Duration(seconds: 2),
         builder: (context, value, child) => Column(
           children: [
-            LinearProgressIndicator(
-              backgroundColor: Colors.black,
-              color: Colors.deepPurpleAccent,
-              value: value,
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                backgroundColor: secondaryColor,
+                color: accentSecondary,
+                value: value,
+              ),
             ),
             const SizedBox(
               height: defaultPadding / 2,
@@ -26,8 +29,10 @@ class AnimatedLoadingText extends StatelessWidget {
                   color: Theme.of(context).textTheme.bodyMedium?.color,
                   fontWeight: FontWeight.bold,
                   shadows: [
-                    Shadow(color: Colors.pink, blurRadius: 10, offset: Offset(2, 2)),
-                    Shadow(color: Colors.blue, blurRadius: 10, offset: Offset(-2, -2)),
+                    Shadow(
+                        color: accentPrimary.withValues(alpha: 0.6),
+                        blurRadius: 12,
+                        offset: const Offset(0, 2)),
                   ]),
             )
           ],

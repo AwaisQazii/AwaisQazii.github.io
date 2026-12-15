@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_portfolio/main.dart';
 import 'package:flutter_portfolio/res/constants.dart';
 import 'package:flutter_portfolio/view/home/home.dart';
 import 'package:flutter_portfolio/view/intro/components/animated_texts_componenets.dart';
@@ -30,8 +29,7 @@ class _SplashViewState extends State<SplashView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:
-          MyApp.of(context).notifier.value == ThemeMode.light ? primaryColor : bgColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: const Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

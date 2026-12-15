@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_portfolio/main.dart';
 import 'package:flutter_portfolio/view/about/components/impact_stats_bar.dart';
 import 'package:flutter_portfolio/view/projects/components/title_text.dart';
 
@@ -26,8 +25,13 @@ const List<_AboutItem> _aboutItems = [
   ),
   _AboutItem(
     Icons.hub_outlined,
-    'APIs & Integrations',
-    'Seamless integration with REST APIs, payment gateways, biometrics and third-party SDKs — so your app connects reliably with the systems your business already runs on.',
+    'Full-Stack & API Development',
+    'I design and develop custom REST APIs, backend services, databases, payment gateways, and third-party SDK integrations—connecting your app seamlessly to every system your business runs on.',
+  ),
+  _AboutItem(
+    Icons.smart_toy_outlined,
+    'AI Chatbots & Smart Assistants',
+    'I build custom AI chatbots and LLM-powered assistants for mobile and web apps—helping businesses engage customers, answer queries, and capture leads around the clock.',
   ),
   _AboutItem(
     Icons.sensors,
@@ -35,14 +39,9 @@ const List<_AboutItem> _aboutItems = [
     'Smart solutions that work in the real world: IoT-connected devices, offline-first data that auto-syncs, and OCR that turns paper into actionable data.',
   ),
   _AboutItem(
-    Icons.architecture,
-    'Clean Architecture & Code Quality',
-    'Scalable, maintainable code built on clean architecture, solid state management and rigorous code reviews — your product stays easy to grow long after launch.',
-  ),
-  _AboutItem(
     Icons.rocket_launch_outlined,
-    'Store Publishing & CI/CD',
-    'End-to-end delivery to Google Play and the App Store with automated Git/CI/CD pipelines, ensuring smooth, predictable releases every sprint.',
+    'Play Store & App Store Launch',
+    'End-to-end delivery to Google Play and the App Store with smooth release management, store compliance, and reliable post-launch updates.',
   ),
   _AboutItem(
     Icons.groups_outlined,
@@ -134,79 +133,79 @@ class _AboutCardState extends State<_AboutCard> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = MyApp.of(context).notifier.value == ThemeMode.dark;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        transform: Matrix4.translationValues(0, _hover ? -6 : 0, 0),
-        padding: const EdgeInsets.all(1.5),
+        duration: const Duration(milliseconds: 220),
+        transform: Matrix4.translationValues(0, _hover ? -5 : 0, 0),
+        padding: const EdgeInsets.all(defaultPadding),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          gradient: const LinearGradient(colors: [Colors.pink, Colors.blue]),
+          borderRadius: BorderRadius.circular(18),
+          color: isDark
+              ? (_hover ? secondaryColor : darkColor)
+              : lightSurfaceColor,
+          border: Border.all(
+            color: _hover
+                ? accentSecondary.withValues(alpha: 0.7)
+                : (isDark ? darkBorderColor : lightBorderColor),
+            width: _hover ? 1.2 : 1,
+          ),
           boxShadow: [
             BoxShadow(
-              color: (isDark ? Colors.pink : Colors.grey)
-                  .withValues(alpha: _hover ? 0.6 : 0.25),
-              blurRadius: _hover ? 22 : 10,
-              offset: const Offset(-2, 0),
-            ),
-            BoxShadow(
-              color: (isDark ? Colors.blue : Colors.grey)
-                  .withValues(alpha: _hover ? 0.6 : 0.25),
-              blurRadius: _hover ? 22 : 10,
-              offset: const Offset(2, 0),
+              color: (isDark ? accentPrimary : Colors.black)
+                  .withValues(alpha: _hover ? (isDark ? 0.24 : 0.08) : (isDark ? 0.08 : 0.03)),
+              blurRadius: _hover ? 24 : 12,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
-        child: Container(
-          padding: const EdgeInsets.all(defaultPadding),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18.5),
-            color: isDark ? Colors.black : Colors.white,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  ShaderMask(
-                    shaderCallback: (b) =>
-                        const LinearGradient(colors: [Colors.pink, Colors.blue])
-                            .createShader(b),
-                    child:
-                        Icon(widget.item.icon, color: Colors.white, size: 28),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: accentPrimary.withValues(alpha: 0.12),
                   ),
-                  const SizedBox(width: defaultPadding / 2),
-                  Expanded(
-                    child: Text(
-                      widget.item.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                        color: isDark ? Colors.amber : Colors.black,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: defaultPadding / 2),
-              Expanded(
-                child: Text(
-                  widget.item.description,
-                  overflow: TextOverflow.fade,
-                  style: TextStyle(
-                    height: 1.5,
-                    fontSize: 13,
-                    color: isDark ? Colors.grey : Colors.black87,
+                  child: Icon(
+                    widget.item.icon,
+                    color: isDark ? accentSecondary : accentPrimary,
+                    size: 22,
                   ),
                 ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    widget.item.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.titleSmall!.copyWith(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 15,
+                          color: isDark ? darkTextColor : lightTextColor,
+                        ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: Text(
+                widget.item.description,
+                overflow: TextOverflow.fade,
+                style: TextStyle(
+                  height: 1.55,
+                  fontSize: 13,
+                  color: isDark ? bodyTextColor : lightMutedTextColor,
+                ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

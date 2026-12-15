@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_portfolio/main.dart';
 import 'package:flutter_portfolio/view%20model/controller.dart';
 import 'package:flutter_portfolio/view/projects/components/title_text.dart';
 
@@ -29,29 +28,29 @@ const List<_ServiceItem> _services = [
     deliverables: [
       'Product scoping & technical roadmap',
       'Pixel-perfect responsive UI/UX',
-      'REST API, payment & auth integration',
+      'Rapid launch across mobile & web',
     ],
   ),
   _ServiceItem(
-    icon: Icons.auto_awesome_motion_outlined,
-    title: 'Enterprise App Modernization',
+    icon: Icons.layers_outlined,
+    title: 'Full-Stack & Backend APIs',
     subtitle:
-        'Transform slow or legacy apps into maintainable, high-performing Flutter products trusted by enterprise and FinTech teams.',
+        'Complete end-to-end engineering combining polished Flutter frontends with secure, scalable backend services and APIs.',
     deliverables: [
-      'Migration to modern Flutter & Dart',
-      'Offline-first sync & performance tuning',
-      'Biometrics, security & compliance polish',
+      'Custom REST APIs & database architecture',
+      'Authentication, payment gateways & SDKs',
+      'Reliable cloud & third-party integrations',
     ],
   ),
   _ServiceItem(
-    icon: Icons.architecture_outlined,
-    title: 'Technical Architecture & Code Audits',
+    icon: Icons.smart_toy_outlined,
+    title: 'AI Chatbots & Smart Assistants',
     subtitle:
-        'Eliminate tech debt and unblock your engineering team with Clean Architecture reviews, refactoring plans, and hands-on mentoring.',
+        'Build intelligent conversational experiences and AI-powered assistants tailored to your customers and business data.',
     deliverables: [
-      'Codebase & state management audit',
-      'Clean Architecture & modularization',
-      'CI/CD automation & team code reviews',
+      'Custom AI chatbots for mobile & web apps',
+      'LLM & knowledge-base assistant integration',
+      'Interactive support & lead-capture bots',
     ],
   ),
   _ServiceItem(
@@ -61,7 +60,7 @@ const List<_ServiceItem> _services = [
         'Ship smoothly with complete release management—from store compliance and signing to staged rollouts and post-launch support.',
     deliverables: [
       'Google Play & App Store submission',
-      'Release pipelines & crash monitoring',
+      'Enterprise security, biometrics & polish',
       'Post-launch updates & optimization',
     ],
   ),
@@ -73,7 +72,7 @@ class ServicesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMobile = Responsive.isLargeMobile(context);
-    final isDark = MyApp.of(context).notifier.value == ThemeMode.dark;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = Theme.of(context).textTheme.bodyMedium?.color;
 
     return Padding(
@@ -89,8 +88,8 @@ class ServicesView extends StatelessWidget {
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 760),
             child: Text(
-              'Whether you\'re launching a new product, scaling an enterprise app, '
-              'or strengthening your mobile architecture, here\'s how we can work together.',
+              'Whether you\'re launching a new MVP, building full-stack APIs, '
+              'or integrating custom AI chatbots into your product, here\'s how we can work together.',
               textAlign: TextAlign.center,
               style: TextStyle(color: textColor, height: 1.6, fontSize: 15),
             ),
@@ -117,96 +116,93 @@ class ServicesView extends StatelessWidget {
           const SizedBox(height: defaultPadding * 2),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(1.5),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(22),
-              gradient: const LinearGradient(colors: [Colors.pink, Colors.blue]),
+            padding: EdgeInsets.symmetric(
+              horizontal: isMobile ? defaultPadding : defaultPadding * 2,
+              vertical: defaultPadding * 1.4,
             ),
-            child: Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: isMobile ? defaultPadding : defaultPadding * 2,
-                vertical: defaultPadding * 1.3,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: isDark ? darkColor : lightSurfaceColor,
+              border: Border.all(
+                color: isDark ? darkBorderColor : lightBorderColor,
               ),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20.5),
-                color: isDark ? Colors.black : Colors.white,
-              ),
-              child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: defaultPadding,
-                runSpacing: defaultPadding,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Have a project or idea in mind?',
-                        style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: isDark ? Colors.white : Colors.black,
-                            ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Let\'s discuss your goals, timeline, and the best path to launch.',
-                        style: TextStyle(
-                          color: isDark ? Colors.grey : Colors.black87,
-                          fontSize: 13.5,
-                        ),
-                      ),
-                    ],
-                  ),
-                  InkWell(
-                    onTap: () => scrollToSection(PortfolioSection.contact),
-                    borderRadius: BorderRadius.circular(20),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: defaultPadding * 1.4,
-                        vertical: defaultPadding * 0.75,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        gradient: LinearGradient(
-                          colors: [Colors.pink, Colors.blue.shade900],
-                        ),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Colors.blue,
-                            offset: Offset(0, -1),
-                            blurRadius: 6,
+              boxShadow: [
+                BoxShadow(
+                  color: (isDark ? accentPrimary : Colors.black)
+                      .withValues(alpha: isDark ? 0.14 : 0.05),
+                  blurRadius: 24,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: defaultPadding,
+              runSpacing: defaultPadding,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Have a project or idea in mind?',
+                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: isDark ? darkTextColor : lightTextColor,
                           ),
-                          BoxShadow(
-                            color: Colors.red,
-                            offset: Offset(0, 1),
-                            blurRadius: 6,
-                          ),
-                        ],
-                      ),
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            'Discuss Your Project',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 0.8,
-                              fontSize: 13,
-                            ),
-                          ),
-                          SizedBox(width: 8),
-                          Icon(
-                            Icons.arrow_forward_rounded,
-                            color: Colors.white,
-                            size: 16,
-                          ),
-                        ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Let\'s discuss your goals, timeline, and the best path to launch.',
+                      style: TextStyle(
+                        color: isDark ? bodyTextColor : lightMutedTextColor,
+                        fontSize: 13.5,
                       ),
                     ),
+                  ],
+                ),
+                InkWell(
+                  onTap: () => scrollToSection(PortfolioSection.contact),
+                  borderRadius: BorderRadius.circular(24),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: defaultPadding * 1.4,
+                      vertical: defaultPadding * 0.75,
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      color: accentPrimary,
+                      boxShadow: [
+                        BoxShadow(
+                          color: accentPrimary.withValues(alpha: 0.25),
+                          offset: const Offset(0, 4),
+                          blurRadius: 14,
+                        ),
+                      ],
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Discuss Your Project',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.4,
+                            fontSize: 13.5,
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        Icon(
+                          Icons.arrow_forward_rounded,
+                          color: Colors.white,
+                          size: 16,
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
@@ -229,108 +225,105 @@ class _ServiceCardState extends State<_ServiceCard> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = MyApp.of(context).notifier.value == ThemeMode.dark;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 220),
-        transform: Matrix4.translationValues(0, _hover ? -6 : 0, 0),
-        padding: const EdgeInsets.all(1.5),
+        transform: Matrix4.translationValues(0, _hover ? -5 : 0, 0),
+        padding: const EdgeInsets.all(defaultPadding * 1.15),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(22),
-          gradient: const LinearGradient(colors: [Colors.pink, Colors.blue]),
+          borderRadius: BorderRadius.circular(18),
+          color: isDark
+              ? (_hover ? secondaryColor : darkColor)
+              : lightSurfaceColor,
+          border: Border.all(
+            color: _hover
+                ? accentSecondary.withValues(alpha: 0.7)
+                : (isDark ? darkBorderColor : lightBorderColor),
+            width: _hover ? 1.2 : 1,
+          ),
           boxShadow: [
             BoxShadow(
-              color: (isDark ? Colors.pink : Colors.grey)
-                  .withValues(alpha: _hover ? 0.55 : 0.2),
-              blurRadius: _hover ? 22 : 10,
-              offset: const Offset(-2, 0),
-            ),
-            BoxShadow(
-              color: (isDark ? Colors.blue : Colors.grey)
-                  .withValues(alpha: _hover ? 0.55 : 0.2),
-              blurRadius: _hover ? 22 : 10,
-              offset: const Offset(2, 0),
+              color: (isDark ? accentPrimary : Colors.black).withValues(
+                  alpha: _hover ? (isDark ? 0.24 : 0.08) : (isDark ? 0.08 : 0.03)),
+              blurRadius: _hover ? 24 : 12,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
-        child: Container(
-          padding: const EdgeInsets.all(defaultPadding * 1.15),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20.5),
-            color: isDark ? Colors.black : Colors.white,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  ShaderMask(
-                    shaderCallback: (bounds) => const LinearGradient(
-                      colors: [Colors.pink, Colors.blue],
-                    ).createShader(bounds),
-                    child: Icon(
-                      widget.item.icon,
-                      color: Colors.white,
-                      size: 30,
-                    ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(9),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: accentPrimary.withValues(alpha: 0.12),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      widget.item.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                        color: isDark ? Colors.amber : Colors.black,
-                      ),
-                    ),
+                  child: Icon(
+                    widget.item.icon,
+                    color: isDark ? accentSecondary : accentPrimary,
+                    size: 24,
                   ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Text(
-                widget.item.subtitle,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  height: 1.5,
-                  fontSize: 13.5,
-                  color: isDark ? Colors.grey[300] : Colors.black87,
                 ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    widget.item.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                          color: isDark ? darkTextColor : lightTextColor,
+                        ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              widget.item.subtitle,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                height: 1.55,
+                fontSize: 13.5,
+                color: isDark ? bodyTextColor : lightMutedTextColor,
               ),
-              const SizedBox(height: 12),
-              ...widget.item.deliverables.map(
-                (point) => Padding(
-                  padding: const EdgeInsets.only(bottom: 5),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Icon(
-                        Icons.check_circle_outline_rounded,
-                        size: 16,
-                        color: Colors.pinkAccent,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          point,
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            color: isDark ? Colors.grey : Colors.black87,
-                          ),
+            ),
+            const SizedBox(height: 12),
+            ...widget.item.deliverables.map(
+              (point) => Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.check_circle_outline_rounded,
+                      size: 16,
+                      color: isDark ? accentSecondary : accentPrimary,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        point,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color: isDark ? darkTextColor.withValues(alpha: 0.85) : lightTextColor,
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
