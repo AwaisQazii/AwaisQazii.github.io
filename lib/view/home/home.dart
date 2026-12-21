@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_portfolio/view/about/about_view.dart';
 import 'package:flutter_portfolio/view/contact/contact_view.dart';
 import 'package:flutter_portfolio/view/intro/introduction.dart';

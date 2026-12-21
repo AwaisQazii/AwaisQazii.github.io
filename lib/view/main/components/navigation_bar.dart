@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_portfolio/view%20model/responsive.dart';
 import 'package:flutter_portfolio/view/intro/components/side_menu_button.dart';
 import 'package:flutter_portfolio/view/main/components/connect_button.dart';
@@ -35,11 +35,42 @@ class _TopNavigationBarState extends State<TopNavigationBar> {
         children: [
           const Spacer(),
           Padding(
-            padding: const EdgeInsets.all(defaultPadding),
+            padding: const EdgeInsets.symmetric(
+              horizontal: defaultPadding,
+              vertical: 12,
+            ),
             child: !Responsive.isLargeMobile(context)
-                ? Image.asset(
-                    'assets/images/triange_icon.png',
-                    color: isDark ? accentSecondary : accentPrimary,
+                ? Tooltip(
+                    message: 'Open profile',
+                    child: InkWell(
+                      onTap: () => Scaffold.of(context).openDrawer(),
+                      borderRadius: BorderRadius.circular(24),
+                      child: Container(
+                        height: 44,
+                        width: 44,
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: isDark ? accentPrimary : accentPrimaryLightMode,
+                          boxShadow: [
+                            BoxShadow(
+                              color: (isDark
+                                      ? accentPrimary
+                                      : accentPrimaryLightMode)
+                                  .withValues(alpha: 0.25),
+                              blurRadius: 10,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: ClipOval(
+                          child: Image.asset(
+                            'assets/images/profile.jpg',
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                    ),
                   )
                 : MenuButton(
                     onTap: () => Scaffold.of(context).openDrawer(),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_portfolio/view/main/components/drawer/contact_icons.dart';
 import 'package:flutter_portfolio/view/main/components/drawer/personal_info.dart';
 

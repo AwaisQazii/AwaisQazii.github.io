@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_portfolio/main.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_portfolio/view/projects/components/project_info.dart';
 import 'package:get/get.dart';
 
@@ -17,52 +16,50 @@ class ProjectGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<ThemeMode>(
-      builder: (context, value, child) {
-        return GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 30),
-          itemCount: projectList.length,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: crossAxisCount, childAspectRatio: ratio),
-          itemBuilder: (context, index) {
-            return Obx(() {
-              final isDark =
-                  MyApp.of(context).notifier.value == ThemeMode.dark;
-              final isHovered = controller.hovers[index];
-              return AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                transform: Matrix4.translationValues(0, isHovered ? -5 : 0, 0),
-                margin: const EdgeInsets.symmetric(
-                    vertical: defaultPadding * 0.75,
-                    horizontal: defaultPadding * 0.75),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: isHovered
-                        ? accentSecondary.withValues(alpha: 0.75)
-                        : (isDark ? darkBorderColor : lightBorderColor),
-                    width: isHovered ? 1.3 : 1,
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final emerald = isDark ? accentPrimary : accentPrimaryLightMode;
+
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.symmetric(horizontal: defaultPadding * 1.5),
+      itemCount: projectList.length,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: crossAxisCount,
+        mainAxisSpacing: defaultPadding,
+        crossAxisSpacing: defaultPadding,
+        mainAxisExtent: 420,
+      ),
+      itemBuilder: (context, index) {
+        return Obx(() {
+          final isHovered = controller.hovers[index];
+          return AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            transform: Matrix4.translationValues(0, isHovered ? -6 : 0, 0),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: isHovered
+                    ? emerald.withValues(alpha: 0.85)
+                    : (isDark ? darkBorderColor : lightBorderColor),
+                width: isHovered ? 1.3 : 1,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: (isDark ? emerald : Colors.black).withValues(
+                    alpha: isHovered
+                        ? (isDark ? 0.22 : 0.09)
+                        : (isDark ? 0.06 : 0.04),
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: (isDark ? accentPrimary : Colors.black).withValues(
-                          alpha: isHovered
-                              ? (isDark ? 0.25 : 0.08)
-                              : (isDark ? 0.08 : 0.03)),
-                      offset: const Offset(0, 6),
-                      blurRadius: isHovered ? 24 : 12,
-                    ),
-                  ],
+                  offset: const Offset(0, 8),
+                  blurRadius: isHovered ? 24 : 12,
                 ),
-                child: ProjectStack(index: index),
-              );
-            });
-          },
-        );
+              ],
+            ),
+            child: ProjectStack(index: index),
+          );
+        });
       },
-      valueListenable: MyApp.of(context).notifier,
     );
   }
 }

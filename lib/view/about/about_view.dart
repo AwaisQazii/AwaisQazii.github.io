@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_portfolio/view/about/components/impact_stats_bar.dart';
 import 'package:flutter_portfolio/view/projects/components/title_text.dart';
 
