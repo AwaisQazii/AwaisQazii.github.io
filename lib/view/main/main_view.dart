@@ -5,6 +5,7 @@ import 'package:flutter_portfolio/view%20model/controller.dart';
 import 'package:flutter_portfolio/view/main/components/navigation_bar.dart';
 
 import '../../view model/responsive.dart';
+import 'components/back_to_top_button.dart';
 import 'components/drawer/drawer.dart';
 import 'components/floating_chat_box.dart';
 import 'components/navigation_button_list.dart';
@@ -117,7 +118,15 @@ class _MainViewState extends State<MainView> with WidgetsBindingObserver {
           const Positioned(
             right: 20,
             bottom: 20,
-            child: FloatingChatBox(),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                BackToTopButton(),
+                SizedBox(height: 12),
+                FloatingChatBox(),
+              ],
+            ),
           ),
         ],
       ),
