@@ -71,7 +71,17 @@ class AboutView extends StatelessWidget {
         : Responsive.isTablet(context)
             ? 2
             : 3;
-    final textColor = Theme.of(context).textTheme.bodyMedium?.color;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final mutedColor = isDark ? bodyTextColor : lightMutedTextColor;
+    final strongColor = isDark ? darkTextColor : lightTextColor;
+    final leadBoldStyle = TextStyle(
+      color: strongColor,
+      fontWeight: FontWeight.w700,
+    );
+    final strongStyle = TextStyle(
+      color: strongColor,
+      fontWeight: FontWeight.w600,
+    );
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -88,14 +98,87 @@ class AboutView extends StatelessWidget {
           Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 880),
-              child: Text(
-                'I\'m Owais Ahmed, a Senior Flutter Developer who turns ideas into '
-                'polished, high-performing mobile and web products. I combine deep '
-                'technical skill with business and management experience — so you get '
-                'not just clean code, but a partner who understands your users, your '
-                'deadlines and your bottom line.',
+              child: RichText(
                 textAlign: TextAlign.center,
-                style: TextStyle(color: textColor, height: 1.7, fontSize: 15),
+                text: TextSpan(
+                  style: TextStyle(
+                    color: isDark
+                        ? darkTextColor.withValues(alpha: 0.9)
+                        : lightTextColor,
+                    height: 1.7,
+                    fontSize: 15.5,
+                  ),
+                  children: [
+                    const TextSpan(text: 'I\'m '),
+                    TextSpan(text: 'Owais Ahmed', style: leadBoldStyle),
+                    const TextSpan(text: ', a '),
+                    TextSpan(
+                      text: 'Senior Mobile & Full-Stack Engineer',
+                      style: leadBoldStyle,
+                    ),
+                    const TextSpan(
+                      text:
+                          ' partnering with enterprise leaders and high-growth teams to architect resilient, scalable digital products. Bridging ',
+                    ),
+                    TextSpan(
+                      text: 'technical architecture with business execution',
+                      style: leadBoldStyle,
+                    ),
+                    const TextSpan(
+                      text:
+                          ', I deliver solutions built around security, measurable ROI, and long-term product velocity—not just code.',
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: defaultPadding * 0.85),
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 880),
+              child: RichText(
+                textAlign: TextAlign.center,
+                text: TextSpan(
+                  style: TextStyle(
+                    color: mutedColor,
+                    height: 1.7,
+                    fontSize: 14.5,
+                  ),
+                  children: [
+                    const TextSpan(
+                      text:
+                          'Beyond engineering, I actively lead client-side discovery, onboarding, and business requirement sessions with enterprise organizations including ',
+                    ),
+                    TextSpan(
+                      text: 'Upaisa, LOLC, and K-Electric (KE)',
+                      style: strongStyle,
+                    ),
+                    const TextSpan(text: '—supporting project management, '),
+                    TextSpan(text: 'SOW creation', style: strongStyle),
+                    const TextSpan(
+                      text: ', and cost-effective delivery. Across ',
+                    ),
+                    TextSpan(text: 'Flutter', style: strongStyle),
+                    const TextSpan(text: ' and '),
+                    TextSpan(text: 'React Native', style: strongStyle),
+                    const TextSpan(text: ', I build security-first '),
+                    TextSpan(text: 'SBP-compliant FinTech', style: strongStyle),
+                    const TextSpan(
+                      text:
+                          ' and enterprise apps featuring digital onboarding, third-party & payment integrations, deep linking, WebViews, push notifications, custom packages, OTA updates via ',
+                    ),
+                    TextSpan(text: 'Shorebird', style: strongStyle),
+                    const TextSpan(text: ', and automated '),
+                    TextSpan(text: 'Fastlane', style: strongStyle),
+                    const TextSpan(text: ' releases with full '),
+                    TextSpan(
+                      text: 'App Store & Google Play compliance',
+                      style: strongStyle,
+                    ),
+                    const TextSpan(text: '.'),
+                  ],
+                ),
               ),
             ),
           ),
