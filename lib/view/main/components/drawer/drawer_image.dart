@@ -1,31 +1,28 @@
+import 'package:flutter_portfolio/res/constants.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../../res/constants.dart';
 
 class DrawerImage extends StatelessWidget {
   const DrawerImage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final borderColor = isDark ? darkBorderColor : lightBorderColor;
     return Container(
-      height: 100,
-      width: 100,
-      padding: const EdgeInsets.all(defaultPadding / 6),
+      height: 76,
+      width: 76,
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(50),
-          color: accentPrimary,
-          boxShadow: [
-            BoxShadow(
-                color: accentPrimary.withValues(alpha: 0.25),
-                blurRadius: 12,
-                offset: const Offset(0, 3)),
-          ]),
-      child: ClipRRect(
-          borderRadius: BorderRadius.circular(50),
-          child: Image.asset(
-            'assets/images/profile.jpg',
-            fit: BoxFit.cover,
-          )),
+        shape: BoxShape.circle,
+        border: Border.all(color: borderColor, width: 1),
+      ),
+      child: ClipOval(
+        child: Image.asset(
+          'assets/images/profile.jpg',
+          width: 76,
+          height: 76,
+          fit: BoxFit.cover,
+        ),
+      ),
     );
   }
 }

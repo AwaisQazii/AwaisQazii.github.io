@@ -1,22 +1,24 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_portfolio/view/about/about_view.dart';
 import 'package:flutter_portfolio/view/contact/contact_view.dart';
 import 'package:flutter_portfolio/view/intro/introduction.dart';
 import 'package:flutter_portfolio/view/main/main_view.dart';
 import 'package:flutter_portfolio/view/projects/project_view.dart';
 import 'package:flutter_portfolio/view/services/services_view.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MainView(pages: [
-      const Introduction(),
-      const AboutView(),
-      const ServicesView(),
-      ProjectsView(),
-      const ContactView(),
-    ]);
+    return MainView(
+      pages: [
+        const Introduction(),
+        ProjectsView(),
+        const AboutView(),
+        const ServicesView(),
+        const ContactView(),
+      ],
+    );
   }
 }

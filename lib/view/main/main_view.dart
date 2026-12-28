@@ -1,14 +1,10 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_portfolio/res/constants.dart';
 import 'package:flutter_portfolio/view%20model/controller.dart';
 import 'package:flutter_portfolio/view/main/components/navigation_bar.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../view model/responsive.dart';
 import 'components/back_to_top_button.dart';
 import 'components/drawer/drawer.dart';
-import 'components/floating_chat_box.dart';
-import 'components/navigation_button_list.dart';
 
 class MainView extends StatefulWidget {
   const MainView({super.key, required this.pages});
@@ -57,104 +53,58 @@ class _MainViewState extends State<MainView> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final sections = PortfolioSection.values;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final width = MediaQuery.sizeOf(context).width;
+    final isMobile = width < mobileBreakpoint;
+    final horizontalPadding = isMobile ? 20.0 : 40.0;
+
     return Scaffold(
-      drawer: const CustomDrawer(),
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: IgnorePointer(
-              child: CustomPaint(
-                painter: _TechGridPainter(
-                  lineColor: (isDark ? darkBorderColor : lightBorderColor)
-                      .withValues(alpha: isDark ? 0.35 : 0.55),
-                ),
-              ),
-            ),
-          ),
-          Center(
-            child: Column(
+      drawer: isMobile ? const CustomDrawer() : null,
+      body: SelectionArea(
+        child: Stack(
+          children: [
+            Column(
               children: [
-                kIsWeb && !Responsive.isLargeMobile(context)
-                    ? const SizedBox(
-                        height: defaultPadding,
-                      )
-                    : const SizedBox(
-                        height: defaultPadding / 2,
-                      ),
-                const SizedBox(
-                  height: 76,
-                  child: TopNavigationBar(),
-                ),
-                if (Responsive.isLargeMobile(context))
-                  const Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: defaultPadding / 2),
-                    child: Center(child: NavigationButtonList()),
-                  ),
+                const TopNavigationBar(),
                 Expanded(
-                  flex: 9,
                   child: SingleChildScrollView(
                     controller: portfolioScrollController,
-                    physics: const BouncingScrollPhysics(
-                      parent: AlwaysScrollableScrollPhysics(),
-                    ),
-                    child: Column(
-                      children: List.generate(widget.pages.length, (index) {
-                        if (index < sections.length) {
-                          return KeyedSubtree(
-                            key: sectionKeys[sections[index]],
-                            child: widget.pages[index],
-                          );
-                        }
-                        return widget.pages[index];
-                      }),
+                    physics: const ClampingScrollPhysics(),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          maxWidth: contentMaxWidth,
+                        ),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: horizontalPadding,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: List.generate(widget.pages.length, (i) {
+                              if (i < sections.length) {
+                                return KeyedSubtree(
+                                  key: sectionKeys[sections[i]],
+                                  child: widget.pages[i],
+                                );
+                              }
+                              return widget.pages[i];
+                            }),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
-          ),
-          const Positioned(
-            right: 20,
-            bottom: 20,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                BackToTopButton(),
-                SizedBox(height: 12),
-                FloatingChatBox(),
-              ],
+            const Positioned(
+              right: 24,
+              bottom: 24,
+              child: BackToTopButton(),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
-}
-
-class _TechGridPainter extends CustomPainter {
-  const _TechGridPainter({required this.lineColor});
-
-  final Color lineColor;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = lineColor
-      ..strokeWidth = 0.8;
-
-    const spacing = 48.0;
-    for (double x = 0; x <= size.width; x += spacing) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
-    }
-    for (double y = 0; y <= size.height; y += spacing) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _TechGridPainter oldDelegate) =>
-      oldDelegate.lineColor != lineColor;
 }

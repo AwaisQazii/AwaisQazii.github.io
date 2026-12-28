@@ -1,66 +1,92 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter_portfolio/model/project_model.dart';
 import 'package:flutter_portfolio/res/constants.dart';
+import 'package:flutter_portfolio/view%20model/app_theme/app_theme.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-import '../../../model/project_model.dart';
 
 String projectActionLabel(String link) {
   final lower = link.toLowerCase();
   if (lower.contains('play.google.com')) return 'Play Store';
   if (lower.contains('pub.dev')) return 'pub.dev';
   if (lower.contains('github.com')) return 'GitHub';
-  return 'Explore';
+  return 'LinkedIn';
 }
 
-class ProjectLinks extends StatelessWidget {
+String projectPlatformLabel(String link) {
+  final lower = link.toLowerCase();
+  if (lower.contains('play.google.com')) return 'GOOGLE PLAY';
+  if (lower.contains('pub.dev')) return 'PUB.DEV';
+  if (lower.contains('github.com')) return 'GITHUB';
+  return 'ENTERPRISE';
+}
+
+class ProjectLinks extends StatefulWidget {
   final int index;
 
   const ProjectLinks({super.key, required this.index});
 
   @override
+  State<ProjectLinks> createState() => _ProjectLinksState();
+}
+
+class _ProjectLinksState extends State<ProjectLinks> {
+  bool _hovered = false;
+  bool _focused = false;
+
+  @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final emerald = isDark ? accentPrimary : accentPrimaryLightMode;
-    final project = projectList[index];
-    final actionLabel = projectActionLabel(project.link);
+    final accent = isDark ? accentPrimary : accentPrimaryLightMode;
+    final muted = isDark ? bodyTextColor : lightMutedTextColor;
+    final project = projectList[widget.index];
+    final label = projectActionLabel(project.link);
 
-    return Row(
-      children: [
-        Text(
-          'View Details',
-          style: TextStyle(
-            color: isDark ? bodyTextColor : lightMutedTextColor,
-            fontSize: 11.5,
-            fontWeight: FontWeight.w500,
-          ),
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowHoverHighlight: (v) => setState(() => _hovered = v),
+      onShowFocusHighlight: (v) => setState(() => _focused = v),
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) => launchUrl(Uri.parse(project.link)),
         ),
-        const Spacer(),
-        TextButton.icon(
-          onPressed: () {
-            launchUrl(Uri.parse(project.link));
-          },
-          style: TextButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            minimumSize: Size.zero,
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          ),
-          iconAlignment: IconAlignment.end,
-          icon: Icon(
-            Icons.arrow_outward_rounded,
-            size: 14,
-            color: emerald,
-          ),
-          label: Text(
-            actionLabel,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: emerald,
-              fontWeight: FontWeight.w700,
-              fontSize: 12,
+      },
+      child: GestureDetector(
+        onTap: () => launchUrl(Uri.parse(project.link)),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(3),
+            border: Border.all(
+              color: _focused ? accent : Colors.transparent,
+              width: 1.5,
             ),
           ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: monoStyle(
+                  fontSize: 11.5,
+                  color: _hovered ? accent : muted,
+                  fontWeight: FontWeight.w500,
+                ).copyWith(
+                  decoration: _hovered
+                      ? TextDecoration.underline
+                      : TextDecoration.none,
+                  decorationColor: accent,
+                ),
+              ),
+              const SizedBox(width: 4),
+              Icon(
+                Icons.arrow_outward_rounded,
+                size: 13,
+                color: _hovered ? accent : muted,
+              ),
+            ],
+          ),
         ),
-      ],
+      ),
     );
   }
 }

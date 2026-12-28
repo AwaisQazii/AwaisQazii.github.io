@@ -1,278 +1,248 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter_portfolio/model/project_model.dart';
+import 'package:flutter_portfolio/res/constants.dart';
+import 'package:flutter_portfolio/view%20model/app_theme/app_theme.dart';
 import 'package:flutter_portfolio/view/projects/components/project_link.dart';
-
-import '../../../model/project_model.dart';
-import '../../../res/constants.dart';
-
-class _PlatformMeta {
-  final IconData icon;
-  final String label;
-
-  const _PlatformMeta(this.icon, this.label);
-}
-
-_PlatformMeta _platformForLink(String link) {
-  final lower = link.toLowerCase();
-  if (lower.contains('play.google.com')) {
-    return const _PlatformMeta(Icons.shop_rounded, 'Google Play');
-  }
-  if (lower.contains('pub.dev')) {
-    return const _PlatformMeta(Icons.extension_outlined, 'pub.dev');
-  }
-  if (lower.contains('github.com')) {
-    return const _PlatformMeta(Icons.code_rounded, 'GitHub');
-  }
-  return const _PlatformMeta(Icons.work_outline_rounded, 'Enterprise');
-}
+import 'package:material_ui/material_ui.dart';
 
 class ProjectDetail extends StatelessWidget {
-  final int index;
+  const ProjectDetail({
+    super.key,
+    required this.index,
+    required this.isHovered,
+    required this.onOpenCaseStudy,
+  });
 
-  const ProjectDetail({super.key, required this.index});
+  final int index;
+  final bool isHovered;
+  final VoidCallback onOpenCaseStudy;
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final emerald = isDark ? accentPrimary : accentPrimaryLightMode;
-    final project = projectList[index];
-    final platform = _platformForLink(project.link);
+    final ink = isDark ? darkTextColor : lightTextColor;
+    final muted = isDark ? bodyTextColor : lightMutedTextColor;
+    final accent = isDark ? accentPrimary : accentPrimaryLightMode;
     final borderColor = isDark ? darkBorderColor : lightBorderColor;
+    final width = MediaQuery.sizeOf(context).width;
+    final isMobile = width < mobileBreakpoint;
+    final project = projectList[index];
+    final platform = projectPlatformLabel(project.link);
 
-    return Column(
+    final metaColumn = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Top visual showcase banner
-        Container(
-          height: 112,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: isDark ? secondaryColor : lightSecondarySurface,
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(18.5),
+        _ActionTrigger(
+          onTap: onOpenCaseStudy,
+          child: Container(
+            height: 44,
+            width: 44,
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              color: Colors.white,
+              border: Border.all(color: borderColor, width: 1),
             ),
-            border: Border(
-              bottom: BorderSide(color: borderColor, width: 1),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: Image.asset(
+                project.image,
+                width: 32,
+                height: 32,
+                fit: BoxFit.contain,
+              ),
             ),
           ),
-          child: Stack(
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Centered elevated logo frame
-              Center(
-                child: Container(
-                  height: 64,
-                  width: 64,
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    color: Colors.white,
-                    border: Border.all(color: borderColor),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black
-                            .withValues(alpha: isDark ? 0.28 : 0.08),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Image.asset(
-                      project.image,
-                      fit: BoxFit.contain,
-                    ),
-                  ),
+              Text(
+                '${project.category.toUpperCase()} · $platform',
+                style: monoStyle(
+                  color: accent,
+                  fontSize: 10.5,
+                  letterSpacing: 0.5,
                 ),
               ),
-              // Top-left platform pill
-              Positioned(
-                top: 12,
-                left: 12,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: (isDark ? bgColor : lightSurfaceColor)
-                        .withValues(alpha: 0.9),
-                    border: Border.all(color: borderColor),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        platform.icon,
-                        size: 12,
-                        color: isDark ? bodyTextColor : lightMutedTextColor,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        platform.label,
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w600,
-                          color: isDark ? bodyTextColor : lightMutedTextColor,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              // Top-right category badge
-              Positioned(
-                top: 12,
-                right: 12,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 9,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: emerald.withValues(alpha: isDark ? 0.14 : 0.1),
-                    border: Border.all(
-                      color: emerald.withValues(alpha: 0.35),
+              const SizedBox(height: 4),
+              Text(
+                project.role,
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                      color: muted,
+                      fontSize: 12.5,
                     ),
-                  ),
-                  child: Text(
-                    project.category,
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.3,
-                      color: emerald,
-                    ),
-                  ),
-                ),
               ),
             ],
           ),
         ),
-        // Card body
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  project.name,
-                  style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                        color: isDark ? darkTextColor : lightTextColor,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 17,
-                      ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                if (project.contribution != null) ...[
-                  const SizedBox(height: 10),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: emerald.withValues(alpha: isDark ? 0.10 : 0.07),
-                      border: Border.all(
-                        color: emerald.withValues(alpha: 0.28),
-                      ),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.verified_outlined,
-                              size: 12,
-                              color: emerald,
-                            ),
-                            const SizedBox(width: 5),
-                            Text(
-                              'MY CONTRIBUTION',
-                              style: TextStyle(
-                                fontSize: 9.5,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 0.8,
-                                color: emerald,
-                              ),
-                            ),
-                          ],
+      ],
+    );
+
+    final bodyColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Header row: clickable title + external link
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: _ActionTrigger(
+                  onTap: onOpenCaseStudy,
+                  builder: (hovered, focused) => Text(
+                    project.name,
+                    style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                          color: ink,
+                          fontSize: isMobile ? 20 : 22,
+                          decoration: (hovered || isHovered)
+                              ? TextDecoration.underline
+                              : TextDecoration.none,
+                          decorationColor: accent,
+                          decorationThickness: 1.5,
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          project.contribution!,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12,
-                            height: 1.45,
-                            fontWeight: FontWeight.w500,
-                            color: isDark ? darkTextColor : lightTextColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 8),
-                Expanded(
-                  child: Text(
-                    project.description,
-                    style: TextStyle(
-                      color: isDark ? bodyTextColor : lightMutedTextColor,
-                      height: 1.5,
-                      fontSize: 12.5,
-                    ),
-                    maxLines: project.contribution != null ? 3 : 5,
-                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: project.tags
-                      .map(
-                        (tag) => Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(6),
-                            color: isDark ? bgColor : primaryColor,
-                            border: Border.all(color: borderColor),
-                          ),
-                          child: Text(
-                            tag,
-                            style: TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w600,
-                              color:
-                                  isDark ? bodyTextColor : lightMutedTextColor,
-                            ),
-                          ),
-                        ),
-                      )
-                      .toList(),
-                ),
-                const SizedBox(height: 12),
-                Divider(height: 1, color: borderColor),
-                const SizedBox(height: 8),
-                ProjectLinks(index: index),
-              ],
+              ),
             ),
+            const SizedBox(width: 12),
+            ProjectLinks(index: index),
+          ],
+        ),
+        const SizedBox(height: 10),
+
+        // What I worked on / key contribution (fully selectable)
+        if (project.contribution != null) ...[
+          Text(
+            project.contribution!,
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  color: ink.withValues(alpha: 0.92),
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.w500,
+                  height: 1.55,
+                ),
           ),
+          const SizedBox(height: 8),
+        ],
+
+        // Current app description kept below (fully selectable)
+        Text(
+          project.description,
+          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                color: muted,
+                fontSize: 13.5,
+                height: 1.6,
+              ),
+        ),
+        const SizedBox(height: 14),
+
+        // Bottom row: monospace stack tags + explicit case study trigger
+        Wrap(
+          spacing: 16,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(
+              project.tags.join('  ·  '),
+              style: monoStyle(
+                color: muted,
+                fontSize: 11,
+              ),
+            ),
+            _ActionTrigger(
+              onTap: onOpenCaseStudy,
+              builder: (hovered, focused) => Text(
+                'Read case study →',
+                style: monoStyle(
+                  color: (hovered || isHovered) ? accent : ink,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                ).copyWith(
+                  decoration:
+                      hovered ? TextDecoration.underline : TextDecoration.none,
+                  decorationColor: accent,
+                ),
+              ),
+            ),
+          ],
         ),
       ],
+    );
+
+    if (isMobile) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          metaColumn,
+          const SizedBox(height: spaceSm),
+          bodyColumn,
+        ],
+      );
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(width: 240, child: metaColumn),
+        const SizedBox(width: 32),
+        Expanded(child: bodyColumn),
+      ],
+    );
+  }
+}
+
+class _ActionTrigger extends StatefulWidget {
+  const _ActionTrigger({
+    required this.onTap,
+    this.child,
+    this.builder,
+  });
+
+  final VoidCallback onTap;
+  final Widget? child;
+  final Widget Function(bool hovered, bool focused)? builder;
+
+  @override
+  State<_ActionTrigger> createState() => _ActionTriggerState();
+}
+
+class _ActionTriggerState extends State<_ActionTrigger> {
+  bool _hovered = false;
+  bool _focused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final accent = isDark ? accentPrimary : accentPrimaryLightMode;
+
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowHoverHighlight: (v) => setState(() => _hovered = v),
+      onShowFocusHighlight: (v) => setState(() => _focused = v),
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) => widget.onTap(),
+        ),
+      },
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: Container(
+          padding: const EdgeInsets.all(2),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(4),
+            border: Border.all(
+              color: _focused ? accent : Colors.transparent,
+              width: 1.5,
+            ),
+          ),
+          child: widget.builder != null
+              ? widget.builder!(_hovered, _focused)
+              : widget.child!,
+        ),
+      ),
     );
   }
 }

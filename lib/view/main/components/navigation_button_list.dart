@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_portfolio/view%20model/controller.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'navigation_button.dart';
 
@@ -8,30 +8,25 @@ class NavigationButtonList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TweenAnimationBuilder(
-      tween: Tween(begin: 0.0, end: 1.0),
-      duration: const Duration(milliseconds: 200),
-      builder: (context, value, child) {
-        return Transform.scale(
-          scale: value,
-          child: ValueListenableBuilder<PortfolioSection>(
-            valueListenable: activeSectionNotifier,
-            builder: (context, activeSection, _) {
-              return SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: PortfolioSection.values.map((section) {
-                    return NavigationTextButton(
-                      text: section.label,
-                      isActive: activeSection == section,
-                      onTap: () => scrollToSection(section),
-                    );
-                  }).toList(),
-                ),
-              );
-            },
-          ),
+    final navSections = PortfolioSection.values
+        .where((s) => s != PortfolioSection.home)
+        .toList();
+
+    return ValueListenableBuilder<PortfolioSection>(
+      valueListenable: activeSectionNotifier,
+      builder: (context, activeSection, _) {
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (int i = 0; i < navSections.length; i++) ...[
+              NavigationTextButton(
+                text: navSections[i].label,
+                isActive: activeSection == navSections[i],
+                onTap: () => scrollToSection(navSections[i]),
+              ),
+              if (i < navSections.length - 1) const SizedBox(width: 14),
+            ],
+          ],
         );
       },
     );

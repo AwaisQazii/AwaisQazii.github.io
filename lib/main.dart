@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_portfolio/view%20model/app_theme/app_theme.dart';
-import 'package:flutter_portfolio/view/splash/splash_view.dart';
+import 'package:flutter_portfolio/view/home/home.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatefulWidget {
@@ -19,20 +19,23 @@ class MyApp extends StatefulWidget {
 class MyAppState extends State<MyApp> {
   final ValueNotifier<ThemeMode> notifier = ValueNotifier(ThemeMode.dark);
 
+  void toggleTheme() {
+    notifier.value =
+        notifier.value == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+  }
+
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: notifier,
-      builder: (context, value, child) {
+      builder: (context, mode, child) {
         return MaterialApp(
-          title: 'Owais Ahmed',
+          title: 'Owais Ahmed — Senior Flutter & Full-Stack Engineer',
           debugShowCheckedModeBanner: false,
+          themeMode: mode,
+          theme: lightTheme(context),
           darkTheme: darkTheme(context),
-          themeMode: value,
-          theme: value == ThemeMode.dark
-              ? darkTheme(context)
-              : lightTheme(context),
-          home: const SplashView(),
+          home: const HomePage(),
         );
       },
     );

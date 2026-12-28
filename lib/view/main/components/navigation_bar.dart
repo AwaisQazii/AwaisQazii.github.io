@@ -1,10 +1,8 @@
+import 'package:flutter_portfolio/main.dart';
+import 'package:flutter_portfolio/res/constants.dart';
+import 'package:flutter_portfolio/view%20model/controller.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_portfolio/view%20model/responsive.dart';
-import 'package:flutter_portfolio/view/intro/components/side_menu_button.dart';
-import 'package:flutter_portfolio/view/main/components/connect_button.dart';
 
-import '../../../main.dart';
-import '../../../res/constants.dart';
 import 'navigation_button_list.dart';
 
 class TopNavigationBar extends StatefulWidget {
@@ -15,108 +13,202 @@ class TopNavigationBar extends StatefulWidget {
 }
 
 class _TopNavigationBarState extends State<TopNavigationBar> {
+  bool _brandHover = false;
+  bool _brandFocused = false;
+  bool _themeHover = false;
+  bool _themeFocused = false;
+  bool _menuHover = false;
+  bool _menuFocused = false;
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final width = MediaQuery.sizeOf(context).width;
+    final isMobile = width < mobileBreakpoint;
+    final borderColor = isDark ? darkBorderColor : lightBorderColor;
+    final ink = isDark ? darkTextColor : lightTextColor;
+    final muted = isDark ? bodyTextColor : lightMutedTextColor;
+    final accent = isDark ? accentPrimary : accentPrimaryLightMode;
+
     return Container(
+      width: double.infinity,
       decoration: BoxDecoration(
-        color: (isDark ? bgColor : primaryColor).withValues(alpha: 0.92),
+        color: isDark ? bgColor : primaryColor,
         border: Border(
-          bottom: BorderSide(
-            color: isDark
-                ? darkBorderColor.withValues(alpha: 0.85)
-                : lightBorderColor,
-            width: 1,
-          ),
+          bottom: BorderSide(color: borderColor, width: 1),
         ),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const Spacer(),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: defaultPadding,
-              vertical: 12,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: contentMaxWidth),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isMobile ? 20.0 : 40.0,
+              vertical: 14,
             ),
-            child: !Responsive.isLargeMobile(context)
-                ? Tooltip(
-                    message: 'Open profile',
-                    child: InkWell(
-                      onTap: () => Scaffold.of(context).openDrawer(),
-                      borderRadius: BorderRadius.circular(24),
-                      child: Container(
-                        height: 44,
-                        width: 44,
-                        padding: const EdgeInsets.all(2),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: isDark ? accentPrimary : accentPrimaryLightMode,
-                          boxShadow: [
-                            BoxShadow(
-                              color: (isDark
-                                      ? accentPrimary
-                                      : accentPrimaryLightMode)
-                                  .withValues(alpha: 0.25),
-                              blurRadius: 10,
-                              offset: const Offset(0, 2),
-                            ),
-                          ],
+            child: Row(
+              children: [
+                // Brand / Home link
+                FocusableActionDetector(
+                  mouseCursor: SystemMouseCursors.click,
+                  onShowFocusHighlight: (v) =>
+                      setState(() => _brandFocused = v),
+                  onShowHoverHighlight: (v) =>
+                      setState(() => _brandHover = v),
+                  actions: {
+                    ActivateIntent: CallbackAction<ActivateIntent>(
+                      onInvoke: (_) => scrollToSection(PortfolioSection.home),
+                    ),
+                  },
+                  child: GestureDetector(
+                    onTap: () => scrollToSection(PortfolioSection.home),
+                    child: AnimatedContainer(
+                      duration: motionDuration(context, 140),
+                      curve: Curves.easeOutCubic,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(
+                          color: _brandFocused ? accent : Colors.transparent,
+                          width: 1.5,
                         ),
-                        child: ClipOval(
-                          child: Image.asset(
-                            'assets/images/profile.jpg',
-                            fit: BoxFit.cover,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            height: 28,
+                            width: 28,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(color: borderColor, width: 1),
+                            ),
+                            child: ClipOval(
+                              child: Image.asset(
+                                'assets/images/profile.jpg',
+                                width: 28,
+                                height: 28,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
                           ),
+                          const SizedBox(width: 10),
+                          Text(
+                            'Owais Ahmed',
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleSmall!
+                                .copyWith(
+                                  color: _brandHover ? accent : ink,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14.5,
+                                  letterSpacing: -0.1,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+
+                const Spacer(),
+
+                // Desktop Navigation
+                if (!isMobile) ...[
+                  const NavigationButtonList(),
+                  const SizedBox(width: 20),
+                ],
+
+                // Quiet hairline theme toggle
+                Tooltip(
+                  message: isDark ? 'Switch to light mode' : 'Switch to dark mode',
+                  child: FocusableActionDetector(
+                    mouseCursor: SystemMouseCursors.click,
+                    onShowFocusHighlight: (v) =>
+                        setState(() => _themeFocused = v),
+                    onShowHoverHighlight: (v) =>
+                        setState(() => _themeHover = v),
+                    actions: {
+                      ActivateIntent: CallbackAction<ActivateIntent>(
+                        onInvoke: (_) => MyApp.of(context).toggleTheme(),
+                      ),
+                    },
+                    child: GestureDetector(
+                      onTap: () => MyApp.of(context).toggleTheme(),
+                      child: AnimatedContainer(
+                        duration: motionDuration(context, 150),
+                        curve: Curves.easeOutCubic,
+                        height: 34,
+                        width: 34,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(6),
+                          color: _themeHover
+                              ? (isDark ? darkColor : lightSurfaceColor)
+                              : Colors.transparent,
+                          border: Border.all(
+                            color: _themeFocused
+                                ? accent
+                                : (_themeHover ? accent : borderColor),
+                            width: _themeFocused ? 1.5 : 1,
+                          ),
+                        ),
+                        child: Icon(
+                          isDark
+                              ? Icons.light_mode_outlined
+                              : Icons.dark_mode_outlined,
+                          size: 16,
+                          color: _themeHover ? ink : muted,
                         ),
                       ),
                     ),
-                  )
-                : MenuButton(
-                    onTap: () => Scaffold.of(context).openDrawer(),
                   ),
-          ),
-          const Spacer(
-            flex: 2,
-          ),
-          if (!Responsive.isLargeMobile(context))
-            const Flexible(flex: 6, child: NavigationButtonList()),
-          const Spacer(
-            flex: 2,
-          ),
-          const ConnectButton(),
-          const Spacer(),
-          buildThemeToggle(isDark),
-          const Spacer(),
-        ],
-      ),
-    );
-  }
+                ),
 
-  Widget buildThemeToggle(bool isDark) {
-    final myApp = MyApp.of(context);
-    return Tooltip(
-      message: isDark ? 'Switch to light mode' : 'Switch to dark mode',
-      child: InkWell(
-        onTap: () {
-          setState(() {
-            myApp.notifier.value = isDark ? ThemeMode.light : ThemeMode.dark;
-          });
-        },
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: isDark ? secondaryColor : lightSurfaceColor,
-            border: Border.all(
-              color: isDark ? darkBorderColor : lightBorderColor,
+                // Mobile-only drawer button (never shown on desktop)
+                if (isMobile) ...[
+                  const SizedBox(width: 10),
+                  FocusableActionDetector(
+                    mouseCursor: SystemMouseCursors.click,
+                    onShowFocusHighlight: (v) =>
+                        setState(() => _menuFocused = v),
+                    onShowHoverHighlight: (v) =>
+                        setState(() => _menuHover = v),
+                    actions: {
+                      ActivateIntent: CallbackAction<ActivateIntent>(
+                        onInvoke: (_) => Scaffold.of(context).openDrawer(),
+                      ),
+                    },
+                    child: GestureDetector(
+                      onTap: () => Scaffold.of(context).openDrawer(),
+                      child: AnimatedContainer(
+                        duration: motionDuration(context, 150),
+                        curve: Curves.easeOutCubic,
+                        height: 34,
+                        width: 34,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(6),
+                          color: _menuHover
+                              ? (isDark ? darkColor : lightSurfaceColor)
+                              : Colors.transparent,
+                          border: Border.all(
+                            color: _menuFocused ? accent : borderColor,
+                            width: _menuFocused ? 1.5 : 1,
+                          ),
+                        ),
+                        child: Icon(
+                          Icons.menu_rounded,
+                          size: 18,
+                          color: ink,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
-          ),
-          child: Icon(
-            isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-            size: 18,
-            color: isDark ? accentSecondary : accentPrimary,
           ),
         ),
       ),

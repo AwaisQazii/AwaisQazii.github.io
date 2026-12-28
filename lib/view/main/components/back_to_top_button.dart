@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_portfolio/res/constants.dart';
 import 'package:flutter_portfolio/view%20model/controller.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BackToTopButton extends StatefulWidget {
   const BackToTopButton({super.key});
@@ -12,6 +12,7 @@ class BackToTopButton extends StatefulWidget {
 class _BackToTopButtonState extends State<BackToTopButton> {
   bool _visible = false;
   bool _hover = false;
+  bool _focused = false;
 
   @override
   void initState() {
@@ -22,7 +23,7 @@ class _BackToTopButtonState extends State<BackToTopButton> {
 
   void _onScroll() {
     final shouldShow = portfolioScrollController.hasClients &&
-        portfolioScrollController.offset > 380;
+        portfolioScrollController.offset > 360;
     if (shouldShow != _visible && mounted) {
       setState(() => _visible = shouldShow);
     }
@@ -37,54 +38,48 @@ class _BackToTopButtonState extends State<BackToTopButton> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final emerald = isDark ? accentPrimary : accentPrimaryLightMode;
+    final accent = isDark ? accentPrimary : accentPrimaryLightMode;
     final borderColor = isDark ? darkBorderColor : lightBorderColor;
+    final surface = isDark ? darkColor : lightSecondarySurface;
+    final ink = isDark ? darkTextColor : lightTextColor;
+    final duration = motionDuration(context, 160);
 
     return IgnorePointer(
       ignoring: !_visible,
       child: AnimatedOpacity(
-        duration: const Duration(milliseconds: 220),
+        duration: duration,
+        curve: Curves.easeOutCubic,
         opacity: _visible ? 1.0 : 0.0,
-        child: AnimatedScale(
-          duration: const Duration(milliseconds: 220),
-          scale: _visible ? 1.0 : 0.85,
-          child: Tooltip(
-            message: 'Back to top',
-            child: MouseRegion(
-              onEnter: (_) => setState(() => _hover = true),
-              onExit: (_) => setState(() => _hover = false),
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  onTap: () => scrollToSection(PortfolioSection.home),
-                  customBorder: const CircleBorder(),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    height: 44,
-                    width: 44,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: isDark ? darkColor : lightSurfaceColor,
-                      border: Border.all(
-                        color: _hover ? emerald : borderColor,
-                        width: 1.2,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(
-                            alpha: isDark ? 0.35 : 0.1,
-                          ),
-                          blurRadius: 14,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: Icon(
-                      Icons.keyboard_arrow_up_rounded,
-                      size: 22,
-                      color: emerald,
-                    ),
+        child: Tooltip(
+          message: 'Back to top',
+          child: FocusableActionDetector(
+            mouseCursor: SystemMouseCursors.click,
+            onShowHoverHighlight: (v) => setState(() => _hover = v),
+            onShowFocusHighlight: (v) => setState(() => _focused = v),
+            actions: {
+              ActivateIntent: CallbackAction<ActivateIntent>(
+                onInvoke: (_) => scrollToSection(PortfolioSection.home),
+              ),
+            },
+            child: GestureDetector(
+              onTap: () => scrollToSection(PortfolioSection.home),
+              child: AnimatedContainer(
+                duration: duration,
+                curve: Curves.easeOutCubic,
+                height: 38,
+                width: 38,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: surface,
+                  border: Border.all(
+                    color: _focused || _hover ? accent : borderColor,
+                    width: _focused ? 1.5 : 1,
                   ),
+                ),
+                child: Icon(
+                  Icons.arrow_upward_rounded,
+                  size: 16,
+                  color: _hover ? accent : ink,
                 ),
               ),
             ),

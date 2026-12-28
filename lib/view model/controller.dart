@@ -1,11 +1,11 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum PortfolioSection {
   home('home', 'Home'),
+  projects('projects', 'Work'),
   about('about', 'About'),
   services('services', 'Services'),
-  projects('projects', 'Projects'),
   contact('contact', 'Contact');
 
   final String slug;
@@ -15,6 +15,7 @@ enum PortfolioSection {
 
   static PortfolioSection? fromFragment(String fragment) {
     final cleaned = fragment.replaceAll('/', '').trim().toLowerCase();
+    if (cleaned == 'work') return PortfolioSection.projects;
     for (final section in PortfolioSection.values) {
       if (section.slug == cleaned) return section;
     }
@@ -53,14 +54,27 @@ Future<void> scrollToSection(
   final context = sectionKeys[section]?.currentContext;
   if (context == null) return;
 
+  final disableMotion = MediaQuery.disableAnimationsOf(context);
   _isProgrammaticScroll = true;
   try {
-    await Scrollable.ensureVisible(
-      context,
-      duration: animate ? const Duration(milliseconds: 600) : Duration.zero,
-      curve: Curves.easeInOutCubic,
-      alignment: 0.0,
-    );
+    if (section == PortfolioSection.home && portfolioScrollController.hasClients) {
+      await portfolioScrollController.animateTo(
+        0,
+        duration: (!animate || disableMotion)
+            ? Duration.zero
+            : const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic,
+      );
+    } else {
+      await Scrollable.ensureVisible(
+        context,
+        duration: (!animate || disableMotion)
+            ? Duration.zero
+            : const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic,
+        alignment: 0.0,
+      );
+    }
   } finally {
     _isProgrammaticScroll = false;
   }
@@ -79,9 +93,8 @@ void syncActiveSectionFromScroll() {
     if (box == null || !box.hasSize) continue;
 
     final top = box.localToGlobal(Offset.zero).dy;
-    // Account for top nav bar (~110px); pick the section closest to the top of viewport
-    final distance = (top - 120).abs();
-    if (top <= 260 && distance < closestDistance) {
+    final distance = (top - 96).abs();
+    if (top <= 240 && distance < closestDistance) {
       closestDistance = distance;
       current = section;
     }
