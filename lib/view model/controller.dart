@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 enum PortfolioSection {
   home('home', 'Home'),
   projects('projects', 'Work'),
+  experience('experience', 'Experience'),
   about('about', 'About'),
   services('services', 'Services'),
   contact('contact', 'Contact');

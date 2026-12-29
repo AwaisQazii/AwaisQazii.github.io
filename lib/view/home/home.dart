@@ -1,5 +1,6 @@
 import 'package:flutter_portfolio/view/about/about_view.dart';
 import 'package:flutter_portfolio/view/contact/contact_view.dart';
+import 'package:flutter_portfolio/view/experience/experience_view.dart';
 import 'package:flutter_portfolio/view/intro/introduction.dart';
 import 'package:flutter_portfolio/view/main/main_view.dart';
 import 'package:flutter_portfolio/view/projects/project_view.dart';
@@ -15,6 +16,7 @@ class HomePage extends StatelessWidget {
       pages: [
         const Introduction(),
         ProjectsView(),
+        const ExperienceView(),
         const AboutView(),
         const ServicesView(),
         const ContactView(),

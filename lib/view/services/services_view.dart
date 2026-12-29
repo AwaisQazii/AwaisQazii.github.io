@@ -73,7 +73,7 @@ class _ServicesViewState extends State<ServicesView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '03 / HOW I WORK',
+          '04 / HOW I WORK',
           style: monoStyle(color: muted, fontSize: 11.5, letterSpacing: 0.7),
         ),
         const SizedBox(height: spaceXs),
