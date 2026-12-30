@@ -81,7 +81,7 @@ class _ContactViewState extends State<ContactView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '05 / CONTACT',
+          '06 / CONTACT',
           style: monoStyle(color: muted, fontSize: 11.5, letterSpacing: 0.7),
         ),
         const SizedBox(height: spaceXs),

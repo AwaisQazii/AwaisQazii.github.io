@@ -44,7 +44,7 @@ class AboutView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '03 / ABOUT',
+          '04 / ABOUT',
           style: monoStyle(color: muted, fontSize: 11.5, letterSpacing: 0.7),
         ),
         const SizedBox(height: spaceXs),

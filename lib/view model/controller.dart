@@ -5,6 +5,7 @@ enum PortfolioSection {
   home('home', 'Home'),
   projects('projects', 'Work'),
   experience('experience', 'Experience'),
+  notes('notes', 'Notes'),
   about('about', 'About'),
   services('services', 'Services'),
   contact('contact', 'Contact');
@@ -17,6 +18,7 @@ enum PortfolioSection {
   static PortfolioSection? fromFragment(String fragment) {
     final cleaned = fragment.replaceAll('/', '').trim().toLowerCase();
     if (cleaned == 'work') return PortfolioSection.projects;
+    if (cleaned == 'writing') return PortfolioSection.notes;
     for (final section in PortfolioSection.values) {
       if (section.slug == cleaned) return section;
     }
