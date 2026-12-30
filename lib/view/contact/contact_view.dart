@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_portfolio/res/constants.dart';
 import 'package:flutter_portfolio/view%20model/app_theme/app_theme.dart';
+import 'package:flutter_portfolio/view/zip_game/zip_game_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -278,6 +279,14 @@ class _ContactViewState extends State<ContactView> {
           const SizedBox(height: spaceXl),
           Divider(color: borderColor, height: 1),
           const SizedBox(height: spaceMd),
+          _ZipPlaygroundStrip(
+            onPlay: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ZipGameScreen()),
+            ),
+          ),
+          const SizedBox(height: spaceMd),
+          Divider(color: borderColor, height: 1),
+          const SizedBox(height: spaceMd),
           Wrap(
             alignment: WrapAlignment.spaceBetween,
             runSpacing: 8,
@@ -437,6 +446,127 @@ class _ChannelRowState extends State<_ChannelRow> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ZipPlaygroundStrip extends StatefulWidget {
+  const _ZipPlaygroundStrip({required this.onPlay});
+
+  final VoidCallback onPlay;
+
+  @override
+  State<_ZipPlaygroundStrip> createState() => _ZipPlaygroundStripState();
+}
+
+class _ZipPlaygroundStripState extends State<_ZipPlaygroundStrip> {
+  bool _hovered = false;
+  bool _focused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isMobile = MediaQuery.sizeOf(context).width < mobileBreakpoint;
+    final ink = isDark ? darkTextColor : lightTextColor;
+    final muted = isDark ? bodyTextColor : lightMutedTextColor;
+    final borderColor = isDark ? darkBorderColor : lightBorderColor;
+    final accent = isDark ? accentPrimary : accentPrimaryLightMode;
+
+    final infoColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '07 / PLAYGROUND',
+          style: monoStyle(color: accent, fontSize: 10.5, letterSpacing: 0.7),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'Zip — Number Path Puzzle',
+          style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                color: ink,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          'A tactile 5×5 / 6×6 / 7×7 Hamiltonian path puzzle with drag & keyboard controls, built natively in Flutter.',
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                color: muted,
+                fontSize: 13.5,
+                height: 1.5,
+              ),
+        ),
+      ],
+    );
+
+    final playButton = FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowHoverHighlight: (v) => setState(() => _hovered = v),
+      onShowFocusHighlight: (v) => setState(() => _focused = v),
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) => widget.onPlay(),
+        ),
+      },
+      child: GestureDetector(
+        onTap: widget.onPlay,
+        child: Container(
+          padding: const EdgeInsets.all(2),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: _focused ? accent : Colors.transparent,
+              width: 1.5,
+            ),
+          ),
+          child: AnimatedContainer(
+            duration: motionDuration(context, 150),
+            curve: Curves.easeOutCubic,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(6),
+              color: _hovered
+                  ? accent
+                  : (isDark ? darkColor : lightSecondarySurface),
+              border: Border.all(
+                color: _hovered ? accent : borderColor,
+                width: 1,
+              ),
+            ),
+            child: Text(
+              'Play Zip →',
+              style: monoStyle(
+                color: _hovered
+                    ? (isDark ? const Color(0xFF0A0F0D) : const Color(0xFFFAF9F6))
+                    : ink,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    if (isMobile) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          infoColumn,
+          const SizedBox(height: 14),
+          playButton,
+        ],
+      );
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(child: infoColumn),
+        const SizedBox(width: 24),
+        playButton,
+      ],
     );
   }
 }
