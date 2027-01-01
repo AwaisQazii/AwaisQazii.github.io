@@ -156,7 +156,8 @@ class Introduction extends StatelessWidget {
                   ),
                   _ProofMetric(
                     value: 'Enterprise',
-                    caption: 'Upaisa, LOLC, K-Electric, Toyota, NRSP',
+                    // caption: 'Upaisa, LOLC, K-Electric, Toyota, NRSP',
+                    caption: 'K-Electric, Toyota, NRSP, MensaPay',
                   ),
                 ];
 

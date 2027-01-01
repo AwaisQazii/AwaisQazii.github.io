@@ -4,6 +4,7 @@ import 'package:flutter_portfolio/view/main/components/navigation_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'components/back_to_top_button.dart';
+import 'components/dark_snow_background.dart';
 import 'components/drawer/drawer.dart';
 
 class MainView extends StatefulWidget {
@@ -62,6 +63,9 @@ class _MainViewState extends State<MainView> with WidgetsBindingObserver {
       body: SelectionArea(
         child: Stack(
           children: [
+            const Positioned.fill(
+              child: DarkSnowBackground(),
+            ),
             Column(
               children: [
                 const TopNavigationBar(),

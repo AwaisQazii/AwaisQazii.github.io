@@ -109,7 +109,8 @@ const List<EngineeringNote> engineeringNotes = [
       NoteSection(
         heading: 'WORKING UPSTREAM BEFORE CODING',
         body:
-            'Sitting directly in discovery and requirement sessions with teams like Upaisa, LOLC, and K-Electric lets engineering validate assumptions while the SOW is still being shaped. Before locking estimates, we map every third-party integration (CNIC/KYC, payment gateways, deep links, WebViews), confirm API ownership, and separate phase-1 essentials from later phases.',
+            // 'Sitting directly in discovery and requirement sessions with teams like Upaisa, LOLC, and K-Electric lets engineering validate assumptions while the SOW is still being shaped. Before locking estimates, we map every third-party integration (CNIC/KYC, payment gateways, deep links, WebViews), confirm API ownership, and separate phase-1 essentials from later phases.',
+            'Sitting directly in discovery and requirement sessions with enterprise teams like K-Electric, NRSP Bank, and Toyota lets engineering validate assumptions while the SOW is still being shaped. Before locking estimates, we map every third-party integration (CNIC/KYC, payment gateways, deep links, WebViews), confirm API ownership, and separate phase-1 essentials from later phases.',
       ),
       NoteSection(
         heading: 'THE TRADE-OFF',

@@ -80,7 +80,8 @@ class AboutView extends StatelessWidget {
         ),
         const SizedBox(height: spaceSm),
         Text(
-          'Beyond writing code, I run client-side discovery, onboarding, and business requirement sessions with enterprise organizations including Upaisa, LOLC, and K-Electric (KE)—helping draft SOWs and scope cost-effective delivery plans. Across Flutter and React Native, I build security-first SBP-compliant FinTech and enterprise apps covering digital onboarding, third-party and payment integrations, deep linking, WebViews, push notifications, custom packages, Shorebird OTA updates, Fastlane release pipelines, and full App Store and Google Play compliance.',
+          // 'Beyond writing code, I run client-side discovery, onboarding, and business requirement sessions with enterprise organizations including Upaisa, LOLC, and K-Electric (KE)—helping draft SOWs and scope cost-effective delivery plans. Across Flutter and React Native, I build security-first SBP-compliant FinTech and enterprise apps covering digital onboarding, third-party and payment integrations, deep linking, WebViews, push notifications, custom packages, Shorebird OTA updates, Fastlane release pipelines, and full App Store and Google Play compliance.',
+          'Beyond writing code, I run client-side discovery, onboarding, and business requirement sessions with enterprise organizations including K-Electric (KE), NRSP Bank, and Toyota (IMC)—helping draft SOWs and scope cost-effective delivery plans. Across Flutter and React Native, I build security-first SBP-compliant FinTech and enterprise apps covering digital onboarding, third-party and payment integrations, deep linking, WebViews, push notifications, custom packages, Shorebird OTA updates, Fastlane release pipelines, and full App Store and Google Play compliance.',
           style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                 color: muted,
                 fontSize: 14.5,

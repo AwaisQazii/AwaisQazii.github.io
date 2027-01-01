@@ -292,7 +292,7 @@ class _ContactViewState extends State<ContactView> {
             runSpacing: 8,
             children: [
               Text(
-                '© 2026 Owais Ahmed',
+                '© ${DateTime.now().year} Owais Ahmed',
                 style: monoStyle(color: muted, fontSize: 11.5),
               ),
               Text(
